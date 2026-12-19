@@ -14,7 +14,7 @@ const DACTS=[
  {id:'falar',nm:'Falar',ic:'🗣️',bg:'#e0558a',free:1},{id:'robo',nm:'Robô Bip',ic:'🤖',bg:'#3a86c8',free:1},
  {id:'cores',nm:'Cores',ic:'🎨',bg:'#ef6f7f'},{id:'bichos',nm:'Bichos',ic:'🐮',bg:'#e8a33a'},{id:'contar',nm:'Contar',ic:'🍎',bg:'#45b06e'},{id:'formas',nm:'Formas',ic:'⭐',bg:'#4a8fe0'},
  {id:'comidas',nm:'Comidas',ic:'🍌',bg:'#f39a4a'},{id:'emocoes',nm:'Emoções',ic:'😀',bg:'#d97aa6'},{id:'rotina',nm:'Rotina',ic:'🪥',bg:'#2a9d9d'},{id:'english',nm:'English',ic:'🔤',bg:'#9467c9'},
- {id:'bolhas',nm:'Bolhas',ic:'🫧',bg:'#5aaed6',free:1},{id:'sons',nm:'Sons',ic:'🎵',bg:'#1f9e8f',free:1},{id:'calma',nm:'Calma',ic:'😌',bg:'#7c95b8',free:1},{id:'boneco',nm:'Boneco',ic:'🧒',bg:'#e0864a',free:1},
+ {id:'mira',nm:'Mira',ic:'🎯',bg:'#d6453a',free:1},{id:'bolhas',nm:'Bolhas',ic:'🫧',bg:'#5aaed6',free:1},{id:'sons',nm:'Sons',ic:'🎵',bg:'#1f9e8f',free:1},{id:'calma',nm:'Calma',ic:'😌',bg:'#7c95b8',free:1},{id:'boneco',nm:'Boneco',ic:'🧒',bg:'#e0864a',free:1},
  {id:'album',nm:'Figurinhas',ic:'📒',bg:'#d65a5f',free:1},{id:'cinema',nm:'Cinema',ic:'🎬',bg:'#6b4fd0',free:1},{id:'premios',nm:'Prêmios',ic:'🎁',bg:'#c9971a',free:1}];
 const dact=id=>DACTS.find(a=>a.id===id)||DACTS[0];
 const MOODS=[['😀','feliz'],['😢','triste'],['😠','bravo'],['😴','cansado']];
@@ -47,7 +47,7 @@ function sayAgenda(){const plan=planToday(),i=plan.findIndex((a,k)=>!P.plan.done
 function dgo(a,agIdx){
  const d=dact(a);
  if(a==='robo'){bipEmo='happy';bipTxt='Oi, Davi! Eu sou o Bip!';bipOpts=null;bipGame=null;setTimeout(()=>{if(cur===renderRobo)bip('oi')},400)}
- if(d.free){const FREE={falar:()=>{lastHeard=null;renderFala()},robo:renderRobo,cinema:renderCine,bolhas:renderBubbles,sons:renderSounds,calma:renderCalm,boneco:renderBoneco,album:renderAlbum,premios:()=>renderPrizes('davi')};go(FREE[a]);return}
+ if(d.free){const FREE={falar:()=>{lastHeard=null;renderFala()},robo:renderRobo,cinema:renderCine,mira:renderMira,bolhas:renderBubbles,sons:renderSounds,calma:renderCalm,boneco:renderBoneco,album:renderAlbum,premios:()=>renderPrizes('davi')};go(FREE[a]);return}
  const plan=planToday();if(agIdx==null){const k=plan.findIndex((x,i)=>x===a&&!P.plan.done.includes(i));if(k>=0)agIdx=k}
  BB={act:a,i:0,n:+S.parent.set.rounds||5,tries:0,ag:agIdx,ok:0};
  go(renderIntro);

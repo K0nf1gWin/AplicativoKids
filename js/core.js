@@ -27,7 +27,7 @@ const DEF={
   news:[],updatedAt:0}),
  davi:()=>({id:'davi',name:'Davi',stars:0,starsTotal:0,act:{},stickers:[],streak:{last:'',days:0},played:0,days:{},
   look:{skin:0,hair:'short',hairC:1,outfit:'tee_orange',hat:'',acc:'',hand:'',pet:'',bg:'bg_sky'},
-  plan:{date:'',done:[]},moods:{},cine:{d:'',m:0},words:{},heard:[],talk:{n:0},use:{},cards:[],updatedAt:0}),
+  plan:{date:'',done:[]},moods:{},cine:{d:'',m:0},words:{},heard:[],talk:{n:0},use:{},cards:[],mira:{lvl:1,best:1,rounds:0,hits:0,miss:0,nogo:0,rt:[],hist:[]},updatedAt:0}),
  parent:()=>({id:'parent',pin:'',limits:{alice:60,davi:20},extra:{},req:[],log:[],
   rewards:[
    {id:'r1',who:'alice',nm:'Escolher o filme da noite',ic:'🎬',cost:5},

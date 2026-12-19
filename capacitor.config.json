@@ -1,0 +1,6 @@
+{
+  "appId": "br.reinodosaber.app",
+  "appName": "Reino do Saber",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

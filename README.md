@@ -3,6 +3,7 @@
 Jogo educativo de aventura feito para a **Alice** (7 anos) e o **Davi** (2 anos), em português, que roda no navegador do celular, tablet ou computador. Não precisa instalar nada nem criar conta.
 
 ## Como jogar
+- **Aplicativo Android (APK):** baixe [`apk/ReinoDoSaber.apk`](apk/ReinoDoSaber.apk) no celular e abra o arquivo. O Android vai pedir para permitir a instalação de "fontes desconhecidas": permita só para o navegador ou gerenciador de arquivos que você usou. No APK, a voz e o microfone usam os recursos nativos do Android.
 - **Online (GitHub Pages):** em *Settings → Pages*, escolha *Deploy from a branch*, depois `main` e `/ (root)`. O jogo fica em `https://k0nf1gwin.github.io/AplicativoKids/`.
 - **Como aplicativo:** abra esse link no Chrome do celular, toque em ⋮ e depois em **Adicionar à tela inicial**. O jogo ganha um ícone igual a um app e funciona offline depois da primeira vez.
 - **No computador:** basta abrir o `index.html` com um servidor simples (`python3 -m http.server`).
@@ -28,6 +29,7 @@ Jogo educativo de aventura feito para a **Alice** (7 anos) e o **Davi** (2 anos)
   - Quando o app não entende, ele pede "me mostra na figura" e **aprende o jeitinho do Davi de falar** (por exemplo, "aga" = água).
   - Os pais podem ensinar palavras e criar figuras próprias.
 - **🤖 Robô Bip:** um amigo robô que conversa, nomeia emoções, ajuda a respirar, canta, imita sons de bichos, propõe jogos de imitação e faz perguntas de escolha ("carro ou bola?").
+- **🎯 Mira (foco e precisão):** um bicho aparece e o Davi toca nele. O jogo começa com alvos grandes e parados, depois os alvos ficam menores e passam a se mexer. Mais adiante entra a regra "toque só no bicho, não na nuvem", que treina o controle do impulso. As rodadas são curtas, de 10 alvos, e errar não tem castigo. A dificuldade se ajusta sozinha, e a Área dos Pais mostra a precisão e o tempo de reação ao longo dos dias.
 - Também tem bolhas, sons, boneco para vestir e um álbum de figurinhas infinito.
 
 ## Para os pais 👨‍👩‍👧‍👦
@@ -37,6 +39,7 @@ Jogo educativo de aventura feito para a **Alice** (7 anos) e o **Davi** (2 anos)
 - **Limite de tempo por dia**, com tela de descanso.
 
 ## Observações honestas
+- **Como gerar o APK de novo:** instale Node, Java 21 e o Android SDK e rode `npm install` e depois `npm run apk`. A chave de assinatura (`android/reino.keystore`) fica no repositório para que cada versão nova instale **por cima** da anterior sem apagar o progresso. Se for publicar na Play Store, crie uma chave nova e guarde-a fora do repositório.
 - O app **não bloqueia** o YouTube. Para isso, use o *Google Family Link* (Android) ou o *Tempo de Uso* (iPhone) e deixe este jogo liberado.
 - A Disney+ não permite colocar os vídeos dela dentro de outros apps. Por isso ela entra como prêmio.
 - O reconhecimento de voz depende do navegador (funciona melhor no Chrome) e precisa de internet.

@@ -42,7 +42,7 @@ document.addEventListener('keydown',e=>{
  if(B&&!B.lock&&M.hidden&&cur===renderBattle&&/^[1-4]$/.test(e.key))answer(+e.key-1);
  const dk={ArrowUp:'0,-1',ArrowDown:'0,1',ArrowLeft:'-1,0',ArrowRight:'1,0'}[e.key];if(dk&&cur===renderMap&&M.hidden&&P&&P.id==='alice'){e.preventDefault();ACT.step(dk)}
 });
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.Capacitor&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 (function boot(){
  const start=d=>{if(d&&d.pid&&S[d.pid])login(d.pid);else go(renderLogin)};
  const hot=window.claude&&window.claude.hot;
