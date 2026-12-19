@@ -1,19 +1,48 @@
-# Reino do Saber 🏰
+# Reino do Saber 👑
 
-Jogo educativo de aventura (RPG) para a Alice e o Davi. Funciona no navegador, no celular e no tablet: é só abrir o `index.html`.
+Jogo educativo de aventura feito para a **Alice** (7 anos) e o **Davi** (2 anos), em português, que roda no navegador do celular, tablet ou computador. Não precisa instalar nada nem criar conta.
 
 ## Como jogar
-- **Logar Alice**: aventura RPG num mapa com 8 terras: Matemática, Português, Inglês, Espanhol, Ciências, Física, Lógica e Geografia/Brasil.
-  - Cada terra tem 10 fases. Responder certo ataca o monstro; a fase 10 é o chefão (dragão).
-  - Ao errar, o jogo mostra a resposta certa com uma explicação, e a pergunta volta mais tarde na batalha.
-  - As perguntas ficam mais difíceis a cada fase.
-  - Ganha XP, sobe de nível, junta moedas, compra roupas, coroas e bichinhos na loja e conquista medalhas.
-  - Tem bônus diário e contagem de dias seguidos 🔥.
-- **Logar Davi**: modo para crianças pequenas, com voz e botões grandes: cores, bichos, contar, formas, comidas, English, piano e sons dos bichos, e álbum de figurinhas. Não tem castigo por errar.
-- **Área dos pais**: tem uma continha para entrar. Mostra o progresso e a taxa de acerto de cada matéria, sugere o que praticar, liga a leitura automática das perguntas e zera o progresso.
+- **Online (GitHub Pages):** em *Settings → Pages*, escolha *Deploy from a branch*, depois `main` e `/ (root)`. O jogo fica em `https://k0nf1gwin.github.io/AplicativoKids/`.
+- **Como aplicativo:** abra esse link no Chrome do celular, toque em ⋮ e depois em **Adicionar à tela inicial**. O jogo ganha um ícone igual a um app e funciona offline depois da primeira vez.
+- **No computador:** basta abrir o `index.html` com um servidor simples (`python3 -m http.server`).
 
-## Progresso salvo
-O progresso de cada criança é salvo separadamente no aparelho (localStorage). Na versão hospedada no Claude, também é salvo na nuvem.
+## Alice: RPG de aventura infinito ⚔️
+- **Crie a heroína:** são 7 raças (Humana, Elfa, Fada, Orc, Draconiana, Lupina e Felina), cada uma com um poder próprio, e 4 classes (Maga, Guerreira, Arqueira e Curandeira). Dá para escolher a cor da pele e o cabelo (14 penteados e 19 cores).
+- **Mundo infinito:** o mapa é gerado a partir das coordenadas e não tem fim.
+  - Cada terra é de uma matéria: matemática, português, inglês, espanhol, ciências, física, lógica, geografia e finanças.
+  - Quanto mais longe da Capital, mais difíceis ficam as perguntas e mais fortes ficam os monstros.
+  - Pelo caminho há masmorras com chefões, tesouros guardados e vilas com portais e lojas que mudam todo dia.
+- **Batalhas com poderes:** cada acerto ataca o monstro e enche a mana ✨. Com a mana, a Alice usa poderes como Bola de Fogo, Escudo, Olho de Águia e Cura. Os poderes novos chegam com os níveis.
+- **Mais de 120 equipamentos:** são armaduras, mantos, vestidos, capas, asas, elmos, coroas, varinhas, espadas, arcos e escudos, de 4 raridades.
+- **Conquistas sem fim:** 19 conquistas com níveis infinitos, como vitórias, acertos, terras, distância e uma para cada matéria.
+- **Banco:** tem cofrinho com juros, investimentos com risco, empréstimos com juros e multa, emprestar para amigos e metas de compra.
+- **Matemática sem teto:** começa em somas simples e vai até tabuada, divisão, frações, porcentagem, área, perímetro, ordem das operações e "número secreto".
 
-## Publicar no GitHub Pages
-Settings → Pages → Branch: `main` / pasta `/ (root)` → Save. O jogo fica em `https://k0nf1gwin.github.io/AplicativoKids/`.
+## Davi: modo calmo (TEA nível 1 / TDAH) 🧩
+- **Rotina previsível:** agenda visual (primeiro → depois → prêmio), quadro de fichas, avisos antes de cada transição e Cantinho da calma.
+- **Brincadeiras curtas:** cores, bichos, contar, formas, comidas, emoções, rotina e inglês. Não há som de erro, e a resposta certa aparece piscando depois de um erro.
+- **🗣️ Falar:** uma prancha de comunicação com figuras.
+  - Ao tocar numa figura, o app fala a palavra e depois uma frase um pouco maior (expansão).
+  - Com o microfone (no Chrome), o Davi pode falar e o app entende.
+  - Quando o app não entende, ele pede "me mostra na figura" e **aprende o jeitinho do Davi de falar** (por exemplo, "aga" = água).
+  - Os pais podem ensinar palavras e criar figuras próprias.
+- **🤖 Robô Bip:** um amigo robô que conversa, nomeia emoções, ajuda a respirar, canta, imita sons de bichos, propõe jogos de imitação e faz perguntas de escolha ("carro ou bola?").
+- Também tem bolhas, sons, boneco para vestir e um álbum de figurinhas infinito.
+
+## Para os pais 👨‍👩‍👧‍👦
+- **Área dos pais** (protegida por PIN): resumo do dia, tempo de tela, taxa de acerto por matéria, humor do Davi e as palavras que ele usou e que o app aprendeu.
+- **Prêmios reais:** as crianças trocam 💎 e ⭐ por prêmios que os pais aprovam. Já vem o prêmio "1 episódio na Disney+".
+- **🎬 Cinema:** os pais colam links de vídeos do YouTube, e as crianças ganham minutos estudando. O vídeo toca dentro do jogo, sem recomendações nem comentários.
+- **Limite de tempo por dia**, com tela de descanso.
+
+## Observações honestas
+- O app **não bloqueia** o YouTube. Para isso, use o *Google Family Link* (Android) ou o *Tempo de Uso* (iPhone) e deixe este jogo liberado.
+- A Disney+ não permite colocar os vídeos dela dentro de outros apps. Por isso ela entra como prêmio.
+- O reconhecimento de voz depende do navegador (funciona melhor no Chrome) e precisa de internet.
+- O modo do Davi usa princípios conhecidos de apoio a crianças com TEA, como rotina visual, comunicação com figuras, expansão da fala e tempo de espera. Ele **não substitui** a fono ou a terapia dele. Vale mostrar o app ao terapeuta.
+- O progresso fica salvo no próprio aparelho.
+
+## Créditos
+- Personagens em pixel art: **Universal LPC Spritesheet Character Generator** e artistas da Liberated Pixel Cup, sob as licenças CC-BY-SA 3.0, GPL 3.0 e OGA-BY 3.0. A lista completa de autores está em [`assets/rpg/CREDITS.txt`](assets/rpg/CREDITS.txt).
+- Código do jogo: feito com Claude.
