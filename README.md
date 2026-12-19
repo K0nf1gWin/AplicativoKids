@@ -28,7 +28,12 @@ Jogo educativo de aventura feito para a **Alice** (7 anos) e o **Davi** (2 anos)
   - Com o microfone (no Chrome), o Davi pode falar e o app entende.
   - Quando o app não entende, ele pede "me mostra na figura" e **aprende o jeitinho do Davi de falar** (por exemplo, "aga" = água).
   - Os pais podem ensinar palavras e criar figuras próprias.
-- **🤖 Robô Bip:** um amigo robô que conversa, nomeia emoções, ajuda a respirar, canta, imita sons de bichos, propõe jogos de imitação e faz perguntas de escolha ("carro ou bola?").
+- **🤖 Robô Bip:** um amigo robô que conversa com o Davi.
+  - Com o botão **Conversar**, o Bip fala, espera a vez do Davi, ouve e responde, sem precisar apertar nada a cada frase.
+  - Ele repete o que o Davi disse e acrescenta uma palavra ("Bola! Bola grande!"), varia as frases e lembra do que o Davi gosta.
+  - Quando não entende, mostra figuras para o Davi apontar, e aprende a palavra.
+  - Também nomeia emoções, ajuda a respirar, canta, conta historinhas, imita bichos e faz perguntas de escolha.
+  - A voz e o tom podem ser escolhidos na Área dos Pais.
 - **🎯 Mira (foco e precisão):** um bicho aparece e o Davi toca nele. O jogo começa com alvos grandes e parados, depois os alvos ficam menores e passam a se mexer. Mais adiante entra a regra "toque só no bicho, não na nuvem", que treina o controle do impulso. As rodadas são curtas, de 10 alvos, e errar não tem castigo. A dificuldade se ajusta sozinha, e a Área dos Pais mostra a precisão e o tempo de reação ao longo dos dias.
 - Também tem bolhas, sons, boneco para vestir e um álbum de figurinhas infinito.
 

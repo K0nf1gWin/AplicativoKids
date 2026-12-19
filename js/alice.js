@@ -20,13 +20,13 @@ const RACES={
  felina:{nm:'Felina',ic:'🐱',head:'h_human',ex:['ears_cat',['tail_cat']],skins:HUM,bonus:'7 vidas: o 1º erro da batalha não tira coração'}
 };
 const CLS={
- maga:{nm:'Maga',ic:'🔮',ds:'Magias de fogo, gelo e estrelas',start:{chest:'robe',head:'hat_wizard',weapon:'wand',feet:'shoes:black'},
+ maga:{nm:'Maga',ic:'🔮',ds:'Magias de fogo, gelo e estrelas',start:{chest:'dress',legs:'skirt_belle:purple',back:'cape:purple',weapon:'wand',feet:'shoes:purple'},
   pw:[{id:'fire',nm:'Bola de Fogo',ic:'🔥',cost:3,lv:1,dmg:2},{id:'ice',nm:'Congelar',ic:'❄️',cost:2,lv:3,shield:1},{id:'meteor',nm:'Meteoros',ic:'☄️',cost:5,lv:8,dmg:3},{id:'nova',nm:'Supernova',ic:'🌟',cost:6,lv:15,dmg:5}]},
- guerreira:{nm:'Guerreira',ic:'⚔️',ds:'Espada, escudo e muita coragem',start:{chest:'leather:leather',legs:'skirt:maroon',feet:'boots:brown',weapon:'sword',off:'shield'},
+ guerreira:{nm:'Guerreira',ic:'⚔️',ds:'Espada, escudo e muita coragem',start:{chest:'corset',legs:'skirt:red',back:'cape:red',feet:'boots_fold:brown',weapon:'sword',off:'shield'},
   pw:[{id:'strike',nm:'Golpe Forte',ic:'💥',cost:3,lv:1,dmg:2},{id:'guard',nm:'Escudo',ic:'🛡️',cost:2,lv:3,shield:1},{id:'whirl',nm:'Redemoinho',ic:'🌪️',cost:5,lv:8,dmg:3},{id:'legend',nm:'Golpe Lendário',ic:'⚡',cost:6,lv:15,dmg:5}]},
- arqueira:{nm:'Arqueira',ic:'🏹',ds:'Flechas certeiras e olho de águia',start:{chest:'tunic',legs:'leggings:forest',feet:'boots_fold:brown',weapon:'bow',back:'cape:forest'},
+ arqueira:{nm:'Arqueira',ic:'🏹',ds:'Flechas certeiras e olho de águia',start:{chest:'blouse',legs:'skirt:forest',feet:'boots_fold:brown',weapon:'bow',back:'cape:teal'},
   pw:[{id:'double',nm:'Flecha Dupla',ic:'🏹',cost:3,lv:1,dmg:2},{id:'eagle',nm:'Olho de Águia',ic:'🦅',cost:2,lv:3,reveal:1},{id:'rain',nm:'Chuva de Flechas',ic:'🌧️',cost:5,lv:8,dmg:3},{id:'phoenix',nm:'Flecha Fênix',ic:'🐦',cost:6,lv:15,dmg:5}]},
- curandeira:{nm:'Curandeira',ic:'🌿',ds:'Cura, luz e proteção',start:{chest:'robe_white',head:'tiara',weapon:'staff_crystal',feet:'shoes:white'},
+ curandeira:{nm:'Curandeira',ic:'🌿',ds:'Cura, luz e proteção',start:{chest:'dress_sash',legs:'skirt_belle:white',head:'tiara',weapon:'staff_crystal',feet:'shoes:pink'},
   pw:[{id:'heal',nm:'Cura',ic:'💚',cost:2,lv:1,heal:1},{id:'light',nm:'Luz Sagrada',ic:'✨',cost:3,lv:1,dmg:2},{id:'bless',nm:'Bênção',ic:'😇',cost:4,lv:8,heal:1,shield:1},{id:'sun',nm:'Sol Divino',ic:'☀️',cost:6,lv:15,dmg:5}]}
 };
 const HAIRS_R=[['hair_long','Longo'],['hair_wavy','Ondulado'],['hair_princess','Princesa'],['hair_xwavy','Super longo'],['hair_pigtails','Maria-chiquinha'],['hair_bunches','Coquinhos'],['hair_braid','Trança'],['hair_ponytail','Rabo de cavalo'],['hair_bun','Coque'],['hair_bob','Chanel'],['hair_pixie','Curtinho'],['hair_curly','Cacheado'],['hair_curls','Cachos grandes'],['hair_afro','Black power']];
@@ -78,6 +78,10 @@ function heroParts(h,eq){
  for(const e of r.ex)ps.push(Array.isArray(e)?e:[e,h.skin]);
  if(h.hair)ps.push([h.hair,h.hairC]);
  for(const k in eq){const g=gearOf(eq[k]);if(g)ps.push(g.col?[g.sp,g.col]:[g.sp])}
+ /* sempre vestida: sem roupa no corpo ganha blusa; vestido vira vestido longo; sem calça/saia ganha saia */
+ const ch=eq.chest||'';
+ if(!ch)ps.push(['blouse']);
+ if(!eq.legs&&!/^robe/.test(ch))ps.push(/^dress/.test(ch)?['skirt_belle','pink']:['skirt','pink']);
  return ps;
 }
 const power=h=>Object.values(h.eq).reduce((s,id)=>s+((gearOf(id)||{}).pw||0),0);
@@ -181,7 +185,13 @@ function renderCreate(){
 /* ===== mapa infinito ===== */
 function nearest(type){const w=W0();let best=null;for(let r=1;r<=14&&!best;r++)for(let x=w.x-r;x<=w.x+r;x++)for(let y=w.y-r;y<=w.y+r;y++){if(Math.max(Math.abs(x-w.x),Math.abs(y-w.y))!==r)continue;const z=zone(x,y);if(z.type===type&&!won(z.k)){if(!best||Math.hypot(x-w.x,y-w.y)<Math.hypot(best.x-w.x,best.y-w.y))best=z}}return best}
 function dirTxt(z){const w=W0(),dx=z.x-w.x,dy=z.y-w.y,p=[];if(dy)p.push(`${Math.abs(dy)} ${dy<0?'⬆️ norte':'⬇️ sul'}`);if(dx)p.push(`${Math.abs(dx)} ${dx>0?'➡️ leste':'⬅️ oeste'}`);return p.join(' e ')}
-function renderMap(){
+/* roupas novas (v3.2): quem ainda está com a roupa inicial antiga ganha a nova; as antigas continuam na mochila */
+const OLDSTART={maga:{chest:'robe',head:'hat_wizard',weapon:'wand',feet:'shoes:black'},guerreira:{chest:'leather:leather',legs:'skirt:maroon',feet:'boots:brown',weapon:'sword',off:'shield'},arqueira:{chest:'tunic',legs:'leggings:forest',feet:'boots_fold:brown',weapon:'bow',back:'cape:forest'},curandeira:{chest:'robe_white',head:'tiara',weapon:'staff_crystal',feet:'shoes:white'}};
+function heroV2(){const h=P.hero;if(!h||!h.made||h.v2)return;h.v2=1;const st=CLS[h.cls]&&CLS[h.cls].start;if(!st)return;
+ for(const id of Object.values(st))if(gearOf(id)&&!P.gear.includes(id))P.gear.push(id);
+ const old=OLDSTART[h.cls]||{};for(const k of SLOTS.map(x=>x[0]))if(!h.eq[k]||h.eq[k]===old[k])h.eq[k]=st[k]||h.eq[k];
+ for(const k in h.eq)if(!h.eq[k])delete h.eq[k];save()}
+function renderMap(){heroV2();
  if(!P.hero.made){mkStep=0;MK=null;return go(renderCreate)}
  const w=W0(),R2=innerWidth<640?3:3,RX=innerWidth<640?2:4,here=zone(w.x,w.y),dg=nearest('dungeon');reveal(w.x,w.y);
  let tiles='';
@@ -459,7 +469,7 @@ Object.assign(ACT,{
  mkcls:v=>{MK.cls=v;sfx.pop();renderCreate()},
  mkset:(v,el)=>{MK[el.dataset.k]=v;sfx.pop();renderCreate()},
  mkdone:()=>{const first=!P.hero.made;const h=P.hero;h.race=MK.race;h.cls=MK.cls;h.skin=MK.skin;h.hair=MK.hair;h.hairC=MK.hairC;
-  if(first){const st=CLS[h.cls].start;for(const k in st){const id=st[k].includes(':')||gearOf(st[k])?st[k]:st[k];const g=gearOf(id);if(g){h.eq[k]=id;if(!P.gear.includes(id))P.gear.push(id)}}h.made=true;reveal(0,0);logEv('alice',`Criou a heroína: ${RACES[h.race].nm} ${CLS[h.cls].nm}`)}
+  if(first){const st=CLS[h.cls].start;for(const k in st){const id=st[k].includes(':')||gearOf(st[k])?st[k]:st[k];const g=gearOf(id);if(g){h.eq[k]=id;if(!P.gear.includes(id))P.gear.push(id)}}h.made=true;h.v2=1;reveal(0,0);logEv('alice',`Criou a heroína: ${RACES[h.race].nm} ${CLS[h.cls].nm}`)}
   MK=null;save();sfx.win();confetti(80);
   if(first){say(`Bem-vinda, ${RACES[h.race].nm} ${CLS[h.cls].nm}! O mundo é infinito. Explore e conquiste as terras!`);go(renderMap)}else go(renderHero)},
  remake:()=>{MK=null;mkStep=0;go(renderCreate)},

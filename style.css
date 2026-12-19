@@ -491,3 +491,20 @@ ul{padding-left:20px}
 @keyframes mcSh{25%{translate:-6px}75%{translate:6px}}
 @keyframes mfx{to{translate:0 -50px;opacity:0}}
 .mini-t{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9em}.mini-t td,.mini-t th{padding:4px;border-bottom:1px solid #0001;text-align:left}
+
+/* ===== Bip 2: rosto vivo ===== */
+.bip .head{transition:transform .4s;transform-origin:60px 100px}
+.bip .eyes{transition:transform .5s ease}
+.bip.talk .mouth{animation:talk2 .62s infinite}
+@keyframes talk2{0%{transform:scaleY(1)}14%{transform:scaleY(1.9) scaleX(.92)}28%{transform:scaleY(.7)}46%{transform:scaleY(1.55)}60%{transform:scaleY(.85) scaleX(1.06)}78%{transform:scaleY(1.75)}100%{transform:scaleY(1)}}
+.bip.talk .head{animation:nod 1.6s ease-in-out infinite}
+@keyframes nod{30%{transform:rotate(-2deg) translateY(-1px)}70%{transform:rotate(2deg)}}
+.bip.listen .head{transform:rotate(-9deg)}
+.bip.listen .ant{animation:antl .8s ease-in-out infinite}
+@keyframes antl{50%{opacity:.35;r:11}}
+.bip.listen .earl,.bip.listen .earr{fill:#7ad67a}
+.bip{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -6px}}
+.convb{font-size:22px;padding:14px 22px;background:linear-gradient(#5aa9ff,#3a86c8);color:#fff}
+.convb.on{background:linear-gradient(#7ad67a,#2fa35a);animation:pulseb 1.6s infinite}
+@keyframes pulseb{50%{box-shadow:0 0 0 10px #7ad67a44}}

@@ -79,6 +79,7 @@ function renderParents(){
   <h4>Como ele disse que estava</h4><div class="row">${days.map(x=>`<span class="pill">${x.slice(8)}/${x.slice(5,7)}: ${esc(d.moods[x]||'—')}</span>`).join('')}</div>
   <h4>Acertos por brincadeira</h4><div class="bars">${DACTS.filter(x=>!x.free).map(x=>{const s=d.act[x.id]||{rounds:0,ok:0,miss:0},v=s.ok+s.miss?Math.round(s.ok/(s.ok+s.miss)*100):null;return `<div class="br"><span>${x.ic} ${x.nm}</span><span class="t"><i style="width:${v||0}%;background:#ff8c1a"></i></span><b>${v==null?'—':v+'%'}</b></div><p class="small mute" style="margin:-4px 0 4px">${s.rounds} rodada(s) · ${Math.min(4,2+Math.floor(s.rounds/3))} opções na tela</p>`}).join('')}</div></div>
   ${langCard()}
+  ${bipVoiceCard()}
   ${miraCard()}
   <div class="card"><h3>📅 Agenda visual do dia</h3><p class="small">A agenda mostra "primeiro → depois → prêmio". Isso deixa o dia previsível, o que ajuda muito crianças com TEA.</p>
   <div class="row">${[0,1,2].map(i=>`<label>${['Primeiro','Depois','Por último'][i]}<br>${sel('set.plan.'+i,st.plan[i],DACTS.filter(x=>!x.free).map(x=>[x.id,x.ic+' '+x.nm]))}</label>`).join('')}</div></div>

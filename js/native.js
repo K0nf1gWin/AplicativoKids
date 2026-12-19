@@ -5,13 +5,14 @@
  const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
  const TTS=C.Plugins&&C.Plugins.TextToSpeech,SR=C.Plugins&&C.Plugins.SpeechRecognition;
  if(TTS){
-  const q=[];let busy=false,gen=0;
+  const q=[];let busy=false,gen=0,vlist=[];
+  try{TTS.getSupportedVoices().then(r=>{vlist=((r&&r.voices)||[]).map((v,i)=>({name:v.name||v.voiceURI||('Voz '+i),lang:String(v.lang||'').replace('_','-'),voiceURI:v.voiceURI,localService:v.localService,default:v.default,_i:i}));try{const f=window.speechSynthesis.onvoiceschanged;f&&f()}catch(e){}}).catch(()=>{})}catch(e){}
   function run(){if(busy||!q.length)return;const u=q.shift(),g=gen;busy=true;
-   TTS.speak({text:u.text,lang:u.lang||'pt-BR',rate:Math.max(.1,Math.min(2,u.rate||1)),pitch:u.pitch||1,volume:1,category:'playback'})
+   TTS.speak({text:u.text,lang:(u.voice&&u.voice.lang)||u.lang||'pt-BR',...(u.voice&&u.voice._i!=null?{voice:u.voice._i}:{}),rate:Math.max(.1,Math.min(2,u.rate||1)),pitch:u.pitch||1,volume:1,category:'playback'})
     .then(()=>{busy=false;if(g!==gen)return;u.onend&&u.onend();run()})
     .catch(()=>{busy=false;if(g!==gen)return;u.onerror&&u.onerror();run()})}
   const Utt=function(t){this.text=String(t||'');this.lang='pt-BR';this.rate=1;this.pitch=1;this.voice=null;this.onend=null;this.onerror=null};
-  const synth={speak(u){q.push(u);run()},cancel(){gen++;q.length=0;busy=false;TTS.stop().catch(()=>{})},getVoices(){return[]},onvoiceschanged:null,speaking:false,pending:false};
+  const synth={speak(u){q.push(u);run()},cancel(){gen++;q.length=0;busy=false;TTS.stop().catch(()=>{})},getVoices(){return vlist},onvoiceschanged:null,speaking:false,pending:false};
   try{Object.defineProperty(window,'SpeechSynthesisUtterance',{value:Utt,configurable:true,writable:true});Object.defineProperty(window,'speechSynthesis',{value:synth,configurable:true,writable:true})}catch(e){}
  }
  if(SR){
