@@ -508,3 +508,47 @@ ul{padding-left:20px}
 .convb{font-size:22px;padding:14px 22px;background:linear-gradient(#5aa9ff,#3a86c8);color:#fff}
 .convb.on{background:linear-gradient(#7ad67a,#2fa35a);animation:pulseb 1.6s infinite}
 @keyframes pulseb{50%{box-shadow:0 0 0 10px #7ad67a44}}
+/* ===== 3D ===== */
+.load3d{min-height:60vh;display:grid;place-content:center;text-align:center;font-weight:800;font-size:20px}
+.spin3d{font-size:70px;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
+.c3d{display:block;width:100%;height:100%;outline:none}
+.w3wrap{position:relative;height:min(62vh,560px);min-height:340px;border-radius:22px;overflow:hidden;margin:8px 0 14px;box-shadow:0 8px 24px #0003;background:#9fd8ff}
+.w3{position:absolute;inset:0;touch-action:none;cursor:pointer}
+.w3hud{position:absolute;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.w3hud.tl{top:10px;left:10px;background:#fffd;padding:6px 12px;border-radius:14px;font-size:15px;max-width:60%}
+.w3hud.tr{top:10px;right:10px;flex-direction:column}
+.w3hud.bl{bottom:10px;left:10px;right:10px}
+.w3hud button{min-height:44px;padding:6px 12px;border-radius:14px;background:#fffe;box-shadow:0 2px 8px #0003;font-weight:800}
+.w3hud button.sun{background:var(--sun,#ffd84a)}
+.w3hud .chestb{background:#ffe8a0;animation:bob 1.4s ease-in-out infinite}
+.w3tip{position:absolute;top:52px;left:10px;font-size:12px;font-weight:700;color:#234;background:#fff9;padding:3px 9px;border-radius:10px;pointer-events:none}
+.stage3d{width:100%;height:300px;touch-action:pan-y}
+.mkprev .stage3d{height:340px}
+img.h3{object-fit:contain;image-rendering:auto}
+img.mini.h3{width:44px;height:44px;border-radius:50%;background:#eef3ff}
+img.mkp.h3{width:120px;height:120px}img.mks.h3{width:72px;height:72px}
+img.gi.h3{width:110px;height:110px}img.big3{width:220px;height:220px;object-fit:contain}
+img.loginspr.h3{width:170px;height:170px}
+.arena.a3{position:relative;min-height:300px}
+.arena.a3 .b3d{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden}
+.arena.a3 .bgdeco{display:none}
+.arena.a3 .side{position:relative;z-index:1;align-self:flex-start;pointer-events:none}
+.arena.a3 .herobox,.arena.a3 .monbox{height:200px;background:none!important;box-shadow:none!important}
+.arena.a3 .nm,.arena.a3 .hp{background:#fffd;border-radius:10px;padding:2px 8px}
+.arena.a3 .combo,.arena.a3 .dmg,.arena.a3 .taunt,.arena.a3 .heal,.arena.a3 .pwfx{z-index:3}
+/* missões, mercado, câmbio */
+.qboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.qoff{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:16px;background:#fff8e6;border:2px solid #f5d98a}
+.qoff .qi{font-size:34px}
+.mini{min-height:28px;padding:0 8px;font-size:12px}
+.mkt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mi{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px;border-radius:14px;background:#f5f7fc;text-align:center}
+.mi.loc{background:#e6fbe9;outline:2px solid #7fd27f}
+.mi .me{font-size:30px}.mi .row{gap:4px;justify-content:center}.mi .row button{min-height:38px;padding:4px 8px;font-size:13px}
+.tipm{background:#eef6ff;padding:8px 12px;border-radius:12px}
+.fxw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:700px){.fxw{grid-template-columns:minmax(0,1fr)}}
+.fxc{width:100%;height:auto;background:#fafbff;border-radius:12px}
+.matdrop{font-weight:800;font-size:18px}
+.battle.rpg .bbar{background:linear-gradient(90deg,var(--t2),#5c4bc4)}

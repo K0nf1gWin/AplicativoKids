@@ -84,7 +84,7 @@ function heroParts(h,eq){
  if(!eq.legs&&!/^robe/.test(ch))ps.push(/^dress/.test(ch)?['skirt_belle','pink']:['skirt','pink']);
  return ps;
 }
-const power=h=>Object.values(h.eq).reduce((s,id)=>s+((gearOf(id)||{}).pw||0),0);
+const power=h=>Object.values(h.eq).reduce((s,id)=>s+((gearOf(id)||{}).pw||0),0)+(typeof P!=='undefined'&&P&&h===P.hero?forgeB():0);
 const hero=()=>P.hero;
 
 /* ===== mundo infinito ===== */
@@ -137,13 +137,29 @@ function monOf(z){
  if(z.type==='dungeon'){const q=z.h%2?'Rei':'Rainha';return{nm:`${q} ${m.nm}${rk?' '+rk:''}`,p:[...m.p,['cape_trim','purple'],['crown']],wt,boss:1}}
  return{nm:m.nm+(rk?' '+rk:''),p:m.p,wt};
 }
+const ST3={mat:'#b9a8ff',por:'#a8e6a0',ing:'#a6d8ff',esp:'#ffd29a',cie:'#a8f0d8',fis:'#ffb0d4',log:'#c4bcf5',geo:'#eaf0a0',fin:'#ffe07a'},SL3={mat:'Roxa',por:'Verde',ing:'Azul',esp:'Laranja',cie:'Menta',fis:'Rosa',log:'Lilás',geo:'Amarela',fin:'Dourada'},SLC={mat:'#9a7cff',por:'#5fd16a',ing:'#4fb0ff',esp:'#ff9a3a',cie:'#3fe0b0',fis:'#ff6fb0',log:'#a08cff',geo:'#d8e04a',fin:'#ffc93a'};
+const SKN=[['minion','Esqueletinho',0],['srogue','Esqueleto Ladino',5],['smage','Esqueleto Mago',9],['warrior','Esqueleto Guerreiro',13]];
+const monOf2=monOf;
+monOf=function(z){const m=monOf2(z);if(!use3D())return m;
+ const tier=Math.floor(z.dist/12),rk=tier<RANKS.length?RANKS[tier]:'Eterno',bn=BIO[z.b].nm.split(' ').slice(-2).join(' ');
+ if(z.type==='dungeon'){const k=z.dist>=10&&z.h%2?'smage':'warrior';return{nm:`${z.h%2?'Rei':'Rainha'} Esqueleto ${bn}${rk?' '+rk:''}`,p:m.p,wt:k==='smage'?'cast':'slash',boss:1,e3:{kind:k,tint:ST3[z.b],eye:SLC[z.b],scale:1.25}}}
+ if(z.dist<3||(z.h%3===0&&z.dist<9))return{nm:`Geleca ${SL3[z.b]}${rk?' '+rk:''}`,p:m.p,wt:'slash',e3:{slime:1,col:SLC[z.b],scale:1+Math.min(.5,z.dist*.03)}};
+ const ok=SKN.filter(s=>s[2]<=z.dist),sk=ok[(z.h>>>4)%ok.length];
+ return{nm:`${sk[1]} ${bn}${rk?' '+rk:''}`,p:m.p,wt:sk[0]==='smage'?'cast':'slash',e3:{kind:sk[0],tint:ST3[z.b],eye:SLC[z.b]}}};
 const W0=()=>P.world;
+/* ===== 3D ===== */
+const use3D=()=>W3D.ok&&S.parent.set.g3d!==false;
+function heroPic(h,eq,cls,full){return use3D()&&W3D.loaded?`<img class="${cls} h3" src="${W3D.snap(h,eq||h.eq,full?256:128,{full})}" alt="">`:sprImg(heroParts(h,eq),'front',cls)}
+function heroBig(h,eq,cls,id){return use3D()&&W3D.loaded?`<div class="stage3d ${cls}" id="${id||'st3'}"></div>`:spr(heroParts(h,eq),{anim:'down',cls:'big'})}
+function mountStage(h,eq,id,o){const el=document.getElementById(id||'st3');if(el&&use3D()&&W3D.loaded)return W3D.stage(el,h,eq||h.eq,o)}
+function need3D(fn){if(!use3D()||W3D.loaded)return false;app.innerHTML=`<div class="load3d"><div class="spin3d">🗺️</div><p>Preparando o mundo 3D…</p></div>`;W3D.ready().then(ok=>{if(cur===fn)fn()});return true}
+let MV=null,pathT=null;
 const won=k=>W0().won[k];
-const canGo=(x,y)=>{const w=W0();return Math.abs(x-w.x)+Math.abs(y-w.y)===1};
+const canGo=(x,y)=>{const w=W0();return use3D()?W3D.hexDist(x,y,w.x,w.y)===1:Math.abs(x-w.x)+Math.abs(y-w.y)===1};
 
 /* ===== topo e navegação ===== */
 function topA(){
- return `<div class="top"><div class="me">${P.hero.made?sprImg(heroParts(P.hero),'front','mini'):''}<div style="flex:1">
+ return `<div class="top"><div class="me">${P.hero.made?heroPic(P.hero,P.hero.eq,'mini'):''}<div style="flex:1">
   <b>Alice</b> · Nv ${P.lvl} <span class="mute">${titleOf(P.lvl)}</span>
   <div class="xp" title="experiência"><i style="width:${Math.min(100,P.xp/need(P.lvl)*100)}%"></i></div></div></div>
   <span class="pill sun">🪙 ${P.coins}</span><span class="pill gem">💎 ${P.gems}</span><span class="pill">🔥 ${P.streak.days}</span>
@@ -166,20 +182,22 @@ function mission(k,n=1){
 
 /* ===== criação da heroína ===== */
 function renderCreate(){
+ if(need3D(renderCreate))return;
  MK=MK||JSON.parse(JSON.stringify(P.hero));if(!MK.cls)MK.cls='maga';
  const st=CLS[MK.cls].start,eq={};for(const k in st)eq[k]=st[k];
  const prev=Object.assign({},MK,{eq:P.hero.made?P.hero.eq:eq});
  const steps=['Raça','Classe','Visual'];
  let body='';
- if(mkStep===0)body=`<div class="mkgrid">${Object.entries(RACES).map(([k,r])=>{const h=Object.assign({},MK,{race:k,skin:r.skins.includes(MK.skin)?MK.skin:r.skins[0]});return `<button class="mkc ${MK.race===k?'on':''}" data-act="mkrace" data-v="${k}">${sprImg(heroParts(h,prev.eq),'front','mkp')}<b>${r.ic} ${r.nm}</b><span class="small">${r.bonus}</span></button>`}).join('')}</div>`;
- else if(mkStep===1)body=`<div class="mkgrid">${Object.entries(CLS).map(([k,c])=>{const e={};for(const s in c.start)e[s]=c.start[s];return `<button class="mkc ${MK.cls===k?'on':''}" data-act="mkcls" data-v="${k}">${sprImg(heroParts(MK,e),'front','mkp')}<b>${c.ic} ${c.nm}</b><span class="small">${c.ds}</span><span class="small">${c.pw.slice(0,2).map(p=>p.ic+' '+p.nm).join(' · ')}</span></button>`}).join('')}</div>`;
+ if(mkStep===0)body=`<div class="mkgrid">${Object.entries(RACES).map(([k,r])=>{const h=Object.assign({},MK,{race:k,skin:r.skins.includes(MK.skin)?MK.skin:r.skins[0]});return `<button class="mkc ${MK.race===k?'on':''}" data-act="mkrace" data-v="${k}">${heroPic(h,prev.eq,'mkp',1)}<b>${r.ic} ${r.nm}</b><span class="small">${r.bonus}</span></button>`}).join('')}</div>`;
+ else if(mkStep===1)body=`<div class="mkgrid">${Object.entries(CLS).map(([k,c])=>{const e={};for(const s in c.start)e[s]=c.start[s];return `<button class="mkc ${MK.cls===k?'on':''}" data-act="mkcls" data-v="${k}">${heroPic(MK,e,'mkp',1)}<b>${c.ic} ${c.nm}</b><span class="small">${c.ds}</span><span class="small">${c.pw.slice(0,2).map(p=>p.ic+' '+p.nm).join(' · ')}</span></button>`}).join('')}</div>`;
  else body=`<h3>Cor</h3><div class="sws">${RACES[MK.race].skins.map(c=>`<button class="swb ${MK.skin===c?'on':''}" style="background:${SKINCSS[c]||'#ccc'}" data-act="mkset" data-k="skin" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>
-  <h3>Cabelo</h3><div class="mkgrid small3">${HAIRS_R.map(([id,nm])=>`<button class="mkc ${MK.hair===id?'on':''}" data-act="mkset" data-k="hair" data-v="${id}">${sprImg(heroParts(Object.assign({},MK,{hair:id}),{}),'front','mks')}<span class="small">${nm}</span></button>`).join('')}</div>
+  <h3>Cabelo</h3><div class="mkgrid small3">${HAIRS_R.map(([id,nm])=>`<button class="mkc ${MK.hair===id?'on':''}" data-act="mkset" data-k="hair" data-v="${id}">${heroPic(Object.assign({},MK,{hair:id}),use3D()?prev.eq:{},'mks')}<span class="small">${nm}</span></button>`).join('')}</div>
   <h3>Cor do cabelo</h3><div class="sws">${HAIRCOL.map(c=>`<button class="swb ${MK.hairC===c?'on':''}" style="background:${HAIRCSS[c]}" data-act="mkset" data-k="hairC" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>`;
  app.innerHTML=`<div class="mk"><div class="mkhead"><h1 class="logo sm">Crie sua heroína</h1><div class="steps">${steps.map((s,i)=>`<button class="${mkStep===i?'on':''}" data-act="mkstep" data-v="${i}">${i+1}. ${s}</button>`).join('')}</div></div>
- <div class="mkbody"><div class="mkprev"><div class="stagebg">${spr(heroParts(prev),{anim:'down',cls:'big'})}</div><p class="big2">${RACES[MK.race].ic} ${RACES[MK.race].nm} ${CLS[MK.cls].ic} ${CLS[MK.cls].nm}</p><p class="small">${RACES[MK.race].bonus}</p>
+ <div class="mkbody"><div class="mkprev"><div class="stagebg">${heroBig(prev,prev.eq)}</div><p class="big2">${RACES[MK.race].ic} ${RACES[MK.race].nm} ${CLS[MK.cls].ic} ${CLS[MK.cls].nm}</p><p class="small">${RACES[MK.race].bonus}</p>
  <div class="row c">${mkStep>0?`<button data-act="mkstep" data-v="${mkStep-1}">◀ Voltar</button>`:''}${mkStep<2?`<button class="leaf bigb" data-act="mkstep" data-v="${mkStep+1}">Próximo ▶</button>`:`<button class="sun bigb" data-act="mkdone">${P.hero.made?'Salvar ✔':'Começar a aventura! ⚔️'}</button>`}${P.hero.made?'<button data-act="heroi">Cancelar</button>':''}</div></div>
  <div class="mkopts card">${body}</div></div></div>`;
+ mountStage(prev,prev.eq,'st3',{anim:'Cheer'});
 }
 
 /* ===== mapa infinito ===== */
@@ -193,6 +211,7 @@ function heroV2(){const h=P.hero;if(!h||!h.made||h.v2)return;h.v2=1;const st=CLS
  for(const k in h.eq)if(!h.eq[k])delete h.eq[k];save()}
 function renderMap(){heroV2();
  if(!P.hero.made){mkStep=0;MK=null;return go(renderCreate)}
+ if(use3D())return renderMap3D();
  const w=W0(),R2=innerWidth<640?3:3,RX=innerWidth<640?2:4,here=zone(w.x,w.y),dg=nearest('dungeon');reveal(w.x,w.y);
  let tiles='';
  for(let y=w.y-R2;y<=w.y+R2;y++)for(let x=w.x-RX;x<=w.x+RX;x++){
@@ -209,13 +228,14 @@ function renderMap(){heroV2();
  <div class="row c"><button data-act="tp" data-v="0,0">🌀 Portal para a Capital</button>${w.cities.length>1?`<button data-act="portals">🌀 Outros portais (${w.cities.length-1})</button>`:''}</div>
  <div class="mapgrid">
   <div class="card mis"><h3>🎯 Missões de hoje</h3>${P.mis.list.map(m=>`<div class="mrow ${m.done?'done':''}"><span>${m.done?'✅':'⬜'} ${esc(m.nm)}</span><span class="t"><i style="width:${m.n/m.g*100}%"></i></span><b>${m.n}/${m.g}</b></div>`).join('')}</div>
-  <div class="card side2"><p><b>📍 ${BIO[here.b].nm}</b> · Nível da terra ${here.f}</p><p class="small">🗺️ ${Object.keys(w.won).length} terras conquistadas · 🧭 mais longe: ${w.maxD}</p>
+  ${questCard()}<div class="card side2"><p><b>📍 ${BIO[here.b].nm}</b> · Nível da terra ${here.f}</p><p class="small">🗺️ ${Object.keys(w.won).length} terras conquistadas · 🧭 mais longe: ${w.maxD}</p>
   ${dg?`<p class="small">🐉 Masmorra mais perto: ${dirTxt(dg)}</p>`:''}
   ${P.chests>0?`<button class="chestbtn" data-act="chest"><span class="chesticon">${chestSVG()}</span><b>Abrir baú! (${P.chests})</b></button>`:''}</div>
  </div>
  <p class="cloud" id="cloud">${cloudTxt()}</p>`+navA('map');
 }
 function walkTo(x,y){
+ if(use3D()){pathT=null;return walk3D(x,y)}
  if(moving)return;const w=W0(),dx=x-w.x,dy=y-w.y;if(Math.abs(dx)+Math.abs(dy)!==1)return;
  moving=true;const ht=$('#ht'),c=ht&&ht.querySelector('canvas');
  if(c)sprSet(c,dx>0?'right':dx<0?'left':dy<0?'up':'down');
@@ -223,21 +243,22 @@ function walkTo(x,y){
  sfx.pop();
  setTimeout(()=>{moving=false;arrive(x,y)},470);
 }
-function reveal(x,y){const w=W0();let nw=0;for(const [a,b] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1],[2,0],[-2,0],[0,2],[0,-2]]){const k=(x+a)+','+(y+b);if(!w.seen[k]){w.seen[k]=1;nw++}}return nw}
+function reveal(x,y){const w=W0();let nw=0;if(use3D()){for(let q=-2;q<=2;q++)for(let r=Math.max(-2,-q-2);r<=Math.min(2,-q+2);r++){const k=(x+q)+','+(y+r);if(!w.seen[k]){w.seen[k]=1;nw++}}return nw}for(const [a,b] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1],[2,0],[-2,0],[0,2],[0,-2]]){const k=(x+a)+','+(y+b);if(!w.seen[k]){w.seen[k]=1;nw++}}return nw}
 function arrive(x,y){
  const w=W0();w.px=w.x;w.py=w.y;w.x=x;w.y=y;const z=zone(x,y);
  const isNew=!w.seen[z.k]||!w.visited[z.k];w.visited[z.k]=1;reveal(x,y);
  if(isNew)mission('explore');
  if(z.dist>w.maxD)w.maxD=z.dist;
  if(z.type==='city'&&!w.cities.includes(z.k)){w.cities.push(z.k);toast('🌀 Novo portal descoberto!');logEv('alice',`Descobriu uma cidade em ${z.k}`)}
- save();
- if((z.type==='camp'||z.type==='dungeon'||z.type==='chest')&&!won(z.k))return encounter(z);
- if(z.type==='city'||z.type==='capital')return go(()=>renderCity(z));
+ save();const qd=advArrive(z);
+ if((z.type==='camp'||z.type==='dungeon'||z.type==='chest')&&!won(z.k)){pathT=null;return encounter(z)}
+ if(z.type==='city'||z.type==='capital'){pathT=null;return go(()=>renderCity(z))}
+ if(use3D()&&MV&&cur===renderMap){if(qd){pathT=null;return renderMap()}mapHud();MV.reveal();if(pathT)setTimeout(stepToward,40);return}
  renderMap();
 }
 function encounter(z){
  const m=monOf(z);
- modal(`<p class="warn">${m.boss?'⚠️ MASMORRA! ⚠️':z.type==='chest'?'🎁 Um tesouro protegido!':'⚔️ Encontro!'}</p><div class="encspr">${spr(m.p,{anim:'idle',flip:true,cls:'big'})}</div><h2>${esc(m.nm)}</h2><p>${BIO[z.b].ic} ${REG.find(r=>r.id===z.b).sub} · Nível ${z.f}</p>
+ modal(`<p class="warn">${m.boss?'⚠️ MASMORRA! ⚠️':z.type==='chest'?'🎁 Um tesouro protegido!':'⚔️ Encontro!'}</p><div class="encspr">${use3D()&&W3D.loaded?`<img class="big3" src="${W3D.snapEnemy(m,256)}" alt="">`:spr(m.p,{anim:'idle',flip:true,cls:'big'})}</div><h2>${esc(m.nm)}</h2><p>${BIO[z.b].ic} ${REG.find(r=>r.id===z.b).sub} · Nível ${z.f}</p>
  <div class="row c"><button class="coral bigb" data-act="fight" data-v="${z.k}">Lutar! ⚔️</button><button data-act="runaway">Voltar</button></div>`,m.boss?'boss':'');
  say(m.boss?`Cuidado! ${m.nm}!`:`Um ${m.nm} apareceu!`);if(m.boss)sfx.boss();
 }
@@ -252,7 +273,7 @@ function gearCard(g,mode){
  if(mode==='shop')btn=own?'<span class="mute small">Já é sua</span>':`<button class="sun" data-act="buyg" data-v="${g.id}" ${P.coins<g.p?'disabled':''}>🪙 ${g.p}</button>${P.bank.goal===g.id?'<span class="mute small">🎯 meta</span>':`<button class="tiny" data-act="goal" data-v="${g.id}">🎯 Virar meta</button>`}`;
  else btn=`<button class="${on?'ink':'leaf'}" data-act="equip" data-v="${g.id}">${on?'Tirar':'Usar'}</button>`;
  const tryEq=Object.assign({},P.hero.eq,{[g.slot]:g.id});
- return `<div class="item ${on?'eq':''}" style="--rc:${GRC[g.rar]}">${sprImg(heroParts(P.hero,tryEq),'front','gi')}<b>${esc(g.nm)}</b><span class="rar" style="background:${GRC[g.rar]}">${GRN[g.rar]} · ⚡${g.pw}</span>${btn}</div>`;
+ return `<div class="item ${on?'eq':''}" style="--rc:${GRC[g.rar]}">${heroPic(P.hero,tryEq,'gi',1)}<b>${esc(g.nm)}</b><span class="rar" style="background:${GRC[g.rar]}">${GRN[g.rar]} · ⚡${g.pw}</span>${btn}</div>`;
 }
 function renderCity(z){
  const cap=z.type==='capital',nm=cap?'Capital do Reino':`Vila ${['das Flores','do Sol','da Lua','dos Ventos','do Rio','das Estrelas','do Cristal','do Arco-íris'][z.h%8]}`;
@@ -262,7 +283,7 @@ function renderCity(z){
   <div class="item"><span class="ie">🧪</span><b>Poção de vida</b><span class="mute small">+1 coração · você tem ${P.inv.potion}</span><button class="sun" data-act="buyc" data-v="potion" ${P.coins<30?'disabled':''}>🪙 30</button></div>
   <div class="item"><span class="ie">🦉</span><b>Dica da coruja</b><span class="mute small">Some 2 erradas · você tem ${P.inv.hint}</span><button class="sun" data-act="buyc" data-v="hint" ${P.coins<20?'disabled':''}>🪙 20</button></div>
   <div class="item"><span class="ie">🔮</span><b>Mudar visual</b><span class="mute small">Raça, classe e cabelo</span><button class="leaf" data-act="remake">Grátis</button></div>
-  <div class="item"><span class="ie">🏦</span><b>Banco</b><span class="mute small">Cofrinho, investir, emprestar</span><button class="leaf" data-act="bank">Entrar</button></div></div></div>`+navA('map');
+  <div class="item"><span class="ie">🏦</span><b>Banco</b><span class="mute small">Cofrinho, investir, emprestar</span><button class="leaf" data-act="bank">Entrar</button></div></div></div>`+cityAdv(z)+navA('map');
 }
 
 /* ===== batalha ===== */
@@ -271,7 +292,9 @@ function startBattle(zk,train){
  const boss=!!m.boss,hp=Math.min(14,(boss?8:4)+Math.floor(z.dist/6)),hearts=3+(P.hero.race==='orc'?1:0);
  B={zk,z,rid:z.b,f:z.f,boss,train,hp,max:hp,hearts,maxH:hearts,errors:0,correct:0,combo:0,best:0,bonus:0,seen:new Set(),re:[],lock:false,
   mana:P.hero.race==='fada'?2:0,shield:0,freeHint:P.hero.race==='elfa'?1:0,catLife:P.hero.race==='felina'?1:0,m,used:0};
+ if(use3D()&&W3D.loaded){B.el3=document.createElement('div');B.el3.className='b3d';B.v3=1}
  cur=renderBattle;closeM();nextQ();
+ if(B.v3){B.v3=W3D.battle(B.el3,{hero:P.hero,m,biome:z.b});const a=$('#arena');if(a)a.classList.add('a3')}
 }
 function nextQ(){
  let it;
@@ -288,9 +311,9 @@ function renderBattle(){
  const z=B.z,b=BIO[z.b],c=B.cur;
  app.innerHTML=`<div class="battle rpg" style="--t:${b.t};--t2:${b.t2}">
  <div class="bbar"><button data-act="flee">← Fugir</button><span class="hearts" aria-label="${B.hearts} corações">${hearts()}</span>${manaH()}<b>${B.boss?'🐉 ':''}${esc(B.m.nm)}</b></div>
- <div class="arena" id="arena"><div class="bgdeco">${b.deco.join(' ')}</div>
-  <div class="side"><div class="herobox" id="hb">${spr(heroParts(P.hero),{anim:'idle',cls:'fight'})}</div><div class="nm">Alice · Nv ${P.lvl} ${B.shield?'🛡️':''}</div></div>
-  <div class="side"><div class="hp" aria-label="vida do monstro"><i style="width:${B.hp/B.max*100}%"></i><span>${B.hp}/${B.max}</span></div><div class="monbox" id="mb">${spr(B.m.p,{anim:'idle',flip:true,cls:'fight'+(B.boss?' bossg':'')})}</div><div class="nm">Nível ${B.f}</div></div>
+ <div class="arena ${B.v3?'a3':''}" id="arena"><div class="bgdeco">${b.deco.join(' ')}</div>
+  <div class="side"><div class="herobox" id="hb">${B.v3?'':spr(heroParts(P.hero),{anim:'idle',cls:'fight'})}</div><div class="nm">Alice · Nv ${P.lvl} ${B.shield?'🛡️':''}</div></div>
+  <div class="side"><div class="hp" aria-label="vida do monstro"><i style="width:${B.hp/B.max*100}%"></i><span>${B.hp}/${B.max}</span></div><div class="monbox" id="mb">${B.v3?'':spr(B.m.p,{anim:'idle',flip:true,cls:'fight'+(B.boss?' bossg':'')})}</div><div class="nm">Nível ${B.f}</div></div>
   ${B.combo>=3?`<div class="combo">COMBO x${B.combo} 🔥</div>`:''}
  </div>
  <div class="pwbar">${powersH()}</div>
@@ -300,15 +323,16 @@ function renderBattle(){
   <div class="tools"><button data-act="hint" ${P.inv.hint>0||B.freeHint?'':'disabled'}>🦉 Dica (${P.inv.hint+B.freeHint})</button><button data-act="potion" ${P.inv.potion>0&&B.hearts<B.maxH?'':'disabled'}>🧪 Poção (${P.inv.potion})</button><span class="pill" style="margin-left:auto">✅ ${B.correct} · ⚡ Poder ${power(P.hero)}</span></div>
   <div id="fb"></div>
  </div></div>`;
+ if(B.v3)$('#arena').prepend(B.el3);
 }
 const PRAISE=['Isso!','Muito bem, Alice!','Genial!','Arrasou!','Perfeito!','Mandou bem!','Que inteligente!'];
 const TAUNT=['Hehe! Errou!','Essa era fácil!','Tente de novo!','Ha ha!'];
 function floatTxt(txt,cls='dmg'){const a=$('#arena');if(!a)return;const d=document.createElement('div');d.className=cls;d.textContent=txt;a.appendChild(d);setTimeout(()=>d.remove(),1200)}
 function fly(ic,rev){const a=$('#arena');if(!a)return;const d=document.createElement('div');d.className='proj'+(rev?' rev':'');d.textContent=ic;a.appendChild(d);setTimeout(()=>d.remove(),700)}
-function heroAtk(ic){const c=$('#hb canvas');sprPlay(c,wtype(P.hero));const t=wtype(P.hero);setTimeout(()=>fly(ic||(t==='shoot'?'➶':t==='slash'?'💫':'✨')),t==='shoot'?350:150)}
+function heroAtk(ic){if(B&&B.v3&&B.v3.heroAttack)return B.v3.heroAttack(wtype(P.hero));const c=$('#hb canvas');sprPlay(c,wtype(P.hero));const t=wtype(P.hero);setTimeout(()=>fly(ic||(t==='shoot'?'➶':t==='slash'?'💫':'✨')),t==='shoot'?350:150)}
 function hitMon(dmg,txt){
  B.hp=Math.max(0,B.hp-dmg);
- setTimeout(()=>{const mb=$('#mb');if(mb){mb.classList.remove('hit');void mb.offsetWidth;mb.classList.add('hit')}$('#arena')?.classList.add('shake');floatTxt(txt||('-'+dmg));const hp=$('.hp i');if(hp)hp.style.width=(B.hp/B.max*100)+'%';const hs=$('.hp span');if(hs)hs.textContent=B.hp+'/'+B.max;if(B.hp<=0)sprPlay($('#mb canvas'),'hurt')},380);
+ const v3=B.v3;setTimeout(()=>{if(v3&&v3.monHit)v3.monHit(B&&B.hp<=0);const mb=$('#mb');if(mb){mb.classList.remove('hit');void mb.offsetWidth;mb.classList.add('hit')}$('#arena')?.classList.add('shake');floatTxt(txt||('-'+dmg));const hp=$('.hp i');if(hp)hp.style.width=(B.hp/B.max*100)+'%';const hs=$('.hp span');if(hs)hs.textContent=B.hp+'/'+B.max;if(B.hp<=0)sprPlay($('#mb canvas'),'hurt')},380);
 }
 function answer(i){
  if(B.lock)return;B.lock=true;
@@ -328,7 +352,7 @@ function answer(i){
  }else{
   st.w++;B.errors++;B.combo=0;sfx.bad();btns[i].classList.add('no');
   B.re.push({q:c.q,a:c.a,w:c.w,exp:c.exp,say:c.say,after:c.after});
-  const mc=$('#mb canvas');sprPlay(mc,B.m.wt);setTimeout(()=>fly(B.m.wt==='slash'?'💢':'🌀',1),200);
+  if(B.v3&&B.v3.monAttack){const bl=!!(B.shield||B.catLife),v3=B.v3;v3.monAttack(()=>v3.heroHit(bl))}else{const mc=$('#mb canvas');sprPlay(mc,B.m.wt);setTimeout(()=>fly(B.m.wt==='slash'?'💢':'🌀',1),200)}
   let msg='';
   if(B.shield){B.shield=0;msg='🛡️ O escudo protegeu você!'}else if(B.catLife){B.catLife=0;msg='🐱 Vida extra de felina!'}else{B.hearts--;setTimeout(()=>{$('#hb')?.classList.add('hurt')},400)}
   floatTxt(msg||pick(TAUNT),'taunt');
@@ -343,11 +367,12 @@ function usePower(id){
  if(!B||B.lock)return;const p=CLS[P.hero.cls].pw.find(x=>x.id===id);if(!p||B.mana<p.cost||P.lvl<p.lv)return;
  B.mana-=p.cost;B.used++;mission('power');sfx.lvl();say(p.nm+'!');
  const c=$('#hb canvas');sprPlay(c,wtype(P.hero));
+ if(B.v3&&B.v3.power){const col={maga:'#ff7a3a',guerreira:'#ffd84a',arqueira:'#9effa0',curandeira:'#ff9ad8'}[P.hero.cls]||'#9ef0ff';if(p.heal)B.v3.heal();else if(p.shield)B.v3.heal('#7fd0ff');else if(p.dmg)B.v3.power(col);else B.v3.heal('#ffe27a')}
  const fx=document.createElement('div');fx.className='pwfx';fx.textContent=p.ic;$('#arena')?.appendChild(fx);setTimeout(()=>fx.remove(),1100);
  if(p.heal){B.hearts=Math.min(B.maxH,B.hearts+p.heal);floatTxt('+'+p.heal+' ❤️','heal')}
  if(p.shield){B.shield=1;floatTxt('🛡️ Protegida!','heal')}
  if(p.reveal){const cc=B.cur,btns=[...app.querySelectorAll('.opts button')];let n=0;btns.forEach((b,i)=>{if(n<2&&cc.opts[i]!==cc.a&&!b.classList.contains('gone')){b.classList.add('gone');n++}})}
- if(p.dmg){setTimeout(()=>fly(p.ic),200);hitMon(p.dmg,`${p.ic} -${p.dmg}`)}
+ if(p.dmg){if(!B.v3)setTimeout(()=>fly(p.ic),200);hitMon(p.dmg,`${p.ic} -${p.dmg}`)}
  B.lock=true;
  setTimeout(()=>{if(B.hp<=0)return winBattle();B.lock=false;const h=$('.hearts');if(h)h.textContent=hearts();const pb=$('.pwbar');if(pb)pb.innerHTML=powersH();const mn=$('.mana');if(mn)mn.outerHTML=manaH();const nm=$('#hb')?.nextElementSibling;if(nm)nm.textContent=`Alice · Nv ${P.lvl} ${B.shield?'🛡️':''}`},1100);
 }
@@ -358,6 +383,7 @@ function rollGear(dist,boost=0){
  let r=Math.random()*pool.reduce((s,g)=>s+w[g.rar],0);for(const g of pool){r-=w[g.rar];if(r<=0)return g}return pool[0];
 }
 function winBattle(){
+ if(B.v3&&B.v3.win)B.v3.win();
  const z=B.z,stars=B.errors===0?3:B.errors===1?2:1,dd=Math.min(z.dist,80);
  let coins=8+dd*2+(B.boss?40+dd*2:0)+B.bonus,xp=20+dd*4+(B.boss?60:0),gems=(B.boss?3:0)+(stars===3?1:0);
  if(P.hero.race==='humana')coins=Math.round(coins*1.1);
@@ -367,6 +393,7 @@ function winBattle(){
  P.coins+=coins;P.gems+=gems;P.wins++;if(stars===3)P.perfects++;if(B.boss&&first){P.bosses++;P.chests++}
  let loot=null;
  if(first&&(z.type==='chest'||B.boss||Math.random()<.22)){loot=rollGear(z.dist,B.boss?15:z.type==='chest'?8:0);if(loot)P.gear.push(loot.id);else P.coins+=50}
+ const advH=advWin(z,B);
  const up=addXP(xp),bank=bankRound(),cm=cineEarn(3);
  mission('win');mission('win:'+B.rid);if(stars===3)mission('perfect');
  const na=checkAch();
@@ -376,8 +403,8 @@ function winBattle(){
  const newPw=up?CLS[P.hero.cls].pw.filter(p=>p.lv>P.lvl-up&&p.lv<=P.lvl):[];
  modal(`<h2 class="mh">${B.boss?'Masmorra conquistada!':'Vitória!'}</h2><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
   <p class="big2">+${coins} 🪙 · +${xp} XP${gems?` · +${gems} 💎`:''}</p>
-  ${cm?`<p>🎬 +${cm} min de cinema</p>`:''}${B.bonus?`<p>🔥 Bônus de combo: +${B.bonus} 🪙 (melhor combo: ${B.best})</p>`:''}
-  ${loot?`<div class="loot" style="--rc:${GRC[loot.rar]}"><span class="rar" style="background:${GRC[loot.rar]}">${GRN[loot.rar]}</span>${sprImg(heroParts(P.hero,Object.assign({},P.hero.eq,{[loot.slot]:loot.id})),'front','gi')}<b>${esc(loot.nm)}</b> ⚡${loot.pw}<button class="leaf" data-act="equipnow" data-v="${loot.id}">Usar agora</button></div>`:''}
+  ${advH}${cm?`<p>🎬 +${cm} min de cinema</p>`:''}${B.bonus?`<p>🔥 Bônus de combo: +${B.bonus} 🪙 (melhor combo: ${B.best})</p>`:''}
+  ${loot?`<div class="loot" style="--rc:${GRC[loot.rar]}"><span class="rar" style="background:${GRC[loot.rar]}">${GRN[loot.rar]}</span>${heroPic(P.hero,Object.assign({},P.hero.eq,{[loot.slot]:loot.id}),'gi',1)}<b>${esc(loot.nm)}</b> ⚡${loot.pw}<button class="leaf" data-act="equipnow" data-v="${loot.id}">Usar agora</button></div>`:''}
   ${up?`<p class="lvlup">🎉 NÍVEL ${P.lvl}! Ganhou um baú 🎁, +2 💎 e +20 🪙</p>`:''}
   ${newPw.map(p=>`<p class="lvlup">${p.ic} Novo poder: <b>${p.nm}</b>!</p>`).join('')}
   ${B.boss&&first?'<p>🎁 O chefão deixou um baú!</p>':''}
@@ -387,6 +414,7 @@ function winBattle(){
  B=null;
 }
 function loseBattle(){
+ if(B.v3&&B.v3.lose)B.v3.lose();
  const xp=B.correct*5;addXP(xp);logEv('alice',`Perdeu para ${B.m.nm} (${B.correct} acertos)`);
  const w=W0();if(!B.train&&w.px!=null){w.x=w.px;w.y=w.py}save();
  say('Quase lá! Cada erro é uma chance de aprender. Treine e tente de novo!');
@@ -400,13 +428,14 @@ function openChest(){
  if(P.chests<=0)return closeM();P.chests--;const g=rollGear(W0().maxD,10);
  if(g){P.gear.push(g.id);logEv('alice','Baú: ganhou '+g.nm)}else P.coins+=80;
  save();sfx.win();confetti(g&&g.rar>=3?150:70);checkAch();
- modal(g?`<p class="rar big" style="background:${GRC[g.rar]}">${GRN[g.rar]}</p><div class="reveal">${spr(heroParts(P.hero,Object.assign({},P.hero.eq,{[g.slot]:g.id})),{anim:'down',cls:'big'})}</div><h2 class="mh">${esc(g.nm)}</h2><p>⚡ Poder +${g.pw}</p><div class="row"><button class="leaf" data-act="equipnow" data-v="${g.id}">Usar agora</button><button data-act="close2">Legal!</button></div>`
+ modal(g?`<p class="rar big" style="background:${GRC[g.rar]}">${GRN[g.rar]}</p><div class="reveal">${use3D()&&W3D.loaded?heroPic(P.hero,Object.assign({},P.hero.eq,{[g.slot]:g.id}),'big3',1):spr(heroParts(P.hero,Object.assign({},P.hero.eq,{[g.slot]:g.id})),{anim:'down',cls:'big'})}</div><h2 class="mh">${esc(g.nm)}</h2><p>⚡ Poder +${g.pw}</p><div class="row"><button class="leaf" data-act="equipnow" data-v="${g.id}">Usar agora</button><button data-act="close2">Legal!</button></div>`
   :`<h2 class="mh">+80 🪙</h2><p>Você já tem todos os equipamentos! Ganhou moedas.</p><div class="row"><button data-act="close2">Legal!</button></div>`);
  if(g)say(`Uau! ${GRN[g.rar]}! ${g.nm}!`);
 }
 
 /* ===== heroína: equipamentos e poderes ===== */
 function renderHero(){
+ if(need3D(renderHero))return;
  const h=P.hero,c=CLS[h.cls],r=RACES[h.race],pw=power(h);
  let panel='';
  if(heroTab==='equip'){
@@ -417,10 +446,11 @@ function renderHero(){
    <p class="small">Cada resposta certa enche 1 de mana ✨. Use os poderes na batalha!</p>
    <div class="pwrow"><span class="pwi">${r.ic}</span><div><b>Poder da raça ${r.nm}</b><br><span class="small">${r.bonus}</span></div></div></div>`;
  const n=P.gear.length,all=GEAR.length;
- app.innerHTML=topA()+`<div class="doll"><div class="stage"><div class="stagebg">${spr(heroParts(h),{anim:'down',cls:'big'})}</div>
+ app.innerHTML=topA()+`<div class="doll"><div class="stage"><div class="stagebg">${heroBig(h,h.eq)}</div>
   <p class="big2">${r.ic} ${r.nm} · ${c.ic} ${c.nm}</p><p>⚡ Poder total: <b>${pw}</b> · 🎒 ${n}/${all}</p>
   <div class="row c">${P.chests>0?`<button class="sun" data-act="chest">🎁 Abrir baú (${P.chests})</button>`:''}<button data-act="remake">🔮 Mudar visual</button></div></div>
  <div class="dpanel"><div class="tabs big"><button class="${heroTab==='equip'?'on':''}" data-act="htab" data-v="equip">🎒 Equipamentos</button><button class="${heroTab==='pw'?'on':''}" data-act="htab" data-v="pw">✨ Poderes</button></div>${panel}</div></div>`+navA('heroi');
+ mountStage(h,h.eq);
 }
 
 /* ===== conquistas sem fim ===== */

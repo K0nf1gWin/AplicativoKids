@@ -51,6 +51,14 @@ Jogo educativo de aventura feito para a **Alice** (7 anos) e o **Davi** (2 anos)
 - O modo do Davi usa princípios conhecidos de apoio a crianças com TEA, como rotina visual, comunicação com figuras, expansão da fala e tempo de espera. Ele **não substitui** a fono ou a terapia dele. Vale mostrar o app ao terapeuta.
 - O progresso fica salvo no próprio aparelho.
 
+## Novidades da versão 4.0
+- Mundo aberto em **3D** com hexágonos: toque para andar, arraste para girar, zoom.
+- Heroínas 3D com roupas, cabelos, raças e armas; batalhas 3D com magias e efeitos.
+- **Quadro de missões** nas vilas (caçar, explorar, entregar, chefão, juntar).
+- **Materiais**, **mercado** com preços que mudam por vila e por dia, **casa de câmbio** (diamante ↔ moedas, com gráfico) e **forja**.
+- Os pais podem desligar os gráficos 3D em celulares fracos (Pais → Som/Config.).
+
 ## Créditos
+- Gráficos 3D (heroínas, esqueletos e mundo de hexágonos): pacotes **KayKit** de Kay Lousberg (kaylousberg.com), licença **CC0** (domínio público). Motor 3D: **three.js** (licença MIT).
 - Personagens em pixel art: **Universal LPC Spritesheet Character Generator** e artistas da Liberated Pixel Cup, sob as licenças CC-BY-SA 3.0, GPL 3.0 e OGA-BY 3.0. A lista completa de autores está em [`assets/rpg/CREDITS.txt`](assets/rpg/CREDITS.txt).
 - Código do jogo: feito com Claude.

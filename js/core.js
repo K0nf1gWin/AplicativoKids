@@ -23,7 +23,7 @@ const DEF={
   mis:{date:'',list:[],bonus:false},
   bank:{cof:0,inv:{maca:{v:0,cost:0,hist:[]},navio:{v:0,cost:0,hist:[]}},loan:{owed:0,left:0},lent:[],ask:null,goal:'',tx:[],rounds:0,repaid:0,lentOk:0,invProfit:0,seen:{}},
   hero:{made:false,race:'humana',cls:'maga',skin:'light',hair:'hair_long',hairC:'gold',eq:{head:'',chest:'',back:'',legs:'',feet:'',weapon:'',off:''}},
-  gear:[],tiers:{},world:{x:0,y:0,px:null,py:null,won:{'0,0':3},seen:{},visited:{'0,0':1},cities:['0,0'],maxD:0},cine:{d:'',m:0},
+  gear:[],tiers:{},adv:{q:[],mats:{},taken:{},done:0,trades:0,profit:0,forge:0,fxb:[]},world:{x:0,y:0,px:null,py:null,won:{'0,0':3},seen:{},visited:{'0,0':1},cities:['0,0'],maxD:0},cine:{d:'',m:0},
   news:[],updatedAt:0}),
  davi:()=>({id:'davi',name:'Davi',stars:0,starsTotal:0,act:{},stickers:[],streak:{last:'',days:0},played:0,days:{},
   look:{skin:0,hair:'short',hairC:1,outfit:'tee_orange',hat:'',acc:'',hand:'',pet:'',bg:'bg_sky'},
@@ -41,7 +41,7 @@ const DEF={
    {id:'r9',who:'alice',nm:'1 episódio na Disney+',ic:'🏰',cost:6},
    {id:'r10',who:'davi',nm:'1 episódio na Disney+',ic:'🏰',cost:20}],dsn:1,
   videos:[],
-  set:{cine:true,cineFree:false,cineMax:30,voice:true,calm:true,rounds:5,hintAfter:1,slow:true,musicA:true,musicD:false,vol:.8,autoRead:false,plan:['cores','bichos','contar']},
+  set:{cine:true,cineFree:false,cineMax:30,voice:true,calm:true,rounds:5,hintAfter:1,slow:true,musicA:true,musicD:false,vol:.8,autoRead:false,g3d:true,plan:['cores','bichos','contar']},
   updatedAt:0})
 };
 const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);

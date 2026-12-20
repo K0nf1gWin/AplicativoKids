@@ -7,7 +7,7 @@ function renderLogin(){
  const a=S.alice,d=S.davi,pend=S.parent.req.filter(r=>r.st==='pend').length;
  app.innerHTML=`<div class="hero-title"><div class="sparkles" aria-hidden="true"><i>✨</i><i>⭐</i><i>✨</i><i>💫</i><i>⭐</i></div><h1 class="logo">Reino do Saber</h1><p>Quem vai jogar hoje?</p></div>
  <div class="players">
-  <div class="pcard alice">${a.hero.made?`<div class="av sprav">${spr(heroParts(a.hero),{anim:'down',cls:'loginspr'})}</div>`:avaBox(a.look,false,'av')}<h2>Alice</h2>
+  <div class="pcard alice">${a.hero.made?`<div class="av sprav">${use3D()&&W3D.loaded?`<img class="loginspr h3" src="${W3D.snap(a.hero,a.hero.eq,256,{full:1})}" alt="">`:spr(heroParts(a.hero),{anim:'down',cls:'loginspr'})}</div>`:avaBox(a.look,false,'av')}<h2>Alice</h2>
    <div class="row c"><span class="pill sun">Nível ${a.lvl}</span><span class="pill">🪙 ${a.coins}</span><span class="pill gem">💎 ${a.gems}</span><span class="pill">🏆 ${Object.values(a.tiers).reduce((x,y)=>x+y,0)}</span></div>
    <p class="mute">${a.hero.made?RACES[a.hero.race].nm+' '+CLS[a.hero.cls].nm+' · ':''}${titleOf(a.lvl)} · mundo infinito</p>
    <button class="go" data-act="login" data-v="alice">Logar Alice ▶</button></div>
@@ -48,3 +48,5 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.Capac
  const hot=window.claude&&window.claude.hot;
  if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 })();
+/* carrega o 3D em segundo plano para as fotos da heroína ficarem prontas */
+if(W3D.ok&&S.parent.set.g3d!==false)setTimeout(()=>W3D.ready().then(ok=>{if(ok&&cur===renderLogin)renderLogin()}),300);
