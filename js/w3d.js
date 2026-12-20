@@ -20,7 +20,9 @@ const W3D=(()=>{
  function lambertize(root){root.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(toLambert):toLambert(o.material);o.castShadow=true;o.receiveShadow=true;o.frustumCulled=!o.isSkinnedMesh}})}
  function ready(){
   if(loading)return loading;
-  loading=Promise.all(Object.entries(FILES).map(([k,f])=>loader.loadAsync('assets/3d/'+f).then(g=>{G[k]=g}))).then(()=>{
+  const glb=f=>fetch('assets/3d/'+f).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Uint32Array(b,0,1)[0]===0x46546C67?b:Promise.reject())
+   .catch(()=>fetch('assets/3d/'+f.replace('.glb','.b64.txt')).then(r=>r.text()).then(t=>{const s=atob(t.trim()),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}));
+  loading=Promise.all(Object.entries(FILES).map(([k,f])=>glb(f).then(b=>loader.parseAsync(b,'')).then(g=>{G[k]=g}))).then(()=>{
    for(const k in G)lambertize(G[k].scene);
    for(const a of G.hero.animations)clips[a.name]=a;
    for(const c of [...G.world.scene.children])WM[c.name]=c;
