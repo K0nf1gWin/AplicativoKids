@@ -661,3 +661,6 @@ img.mini.artimg{width:44px;height:44px;border-radius:50%;background:#eef3ff;obje
 .dpan{font-size:0;line-height:0;height:230px;margin-bottom:20px}
 .dpan.st0{height:190px}.dpan.st2{height:250px}
 .bopt .dpimg{height:90px}
+.bipimg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px #0003);animation:bob 3s ease-in-out infinite}
+.bip.talk .bipimg{animation:bob .4s ease-in-out infinite}
+.pimg.big{height:150px;display:block;margin:6px auto}

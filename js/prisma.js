@@ -16,7 +16,7 @@ const PRECAP=[
 const PEPS={19:{t:'A Fenda Dourada',sc:'🌊✨🪸',steps:[
  {k:'story',txt:'As três Chaves do Tempo brilham no cinto prismático de Alice. Entre os corais, a fenda dourada se abre devagar, como uma porta feita de sol. "Vamos juntos?", pergunta Alice. Sofia, Pietro, Laura e Neto sorriem e dizem que sim!'},
  {k:'choice',q:'Do outro lado da fenda há três caminhos. Qual a equipe vai seguir?',o:[
-  ['🦈 Correnteza Prateada (Neto guia)','Neto vira o Tubarão Gigante Voador e a equipe voa pela correnteza. Rápido e divertido!'],
+  ['🦈 Correnteza Prateada (Neto guia)','Neto vira o Tubarão Gigante Voador e a equipe voa pela correnteza. Rápido e divertido!','neto_dragao_marinho'],
   ['💎 Trilha dos Corais (Sofia ilumina)','A coroa amarela de Sofia acende cada coral, um por um. O caminho é devagar, mas bem seguro.'],
   ['🫧 Túnel de Bolhas (asas de Alice)','As asas de Alice ficam prateadas e cheias de bolhas, e abrem caminho pela água.']]},
  {k:'puzzle',q:'No fim do caminho há uma porta de coral com um padrão. Qual símbolo falta?',seq:'🐚 ⭐ 🐚 ⭐ 🐚 ❓',o:['⭐','🐚','🔱','🐙'],a:'⭐',exp:'O padrão se repete: concha, estrela, concha, estrela... Agora é a vez da estrela!',hint:'Quase! Olhe de novo: o padrão se repete. Tente outra vez!'},
@@ -26,7 +26,7 @@ const PEPS={19:{t:'A Fenda Dourada',sc:'🌊✨🪸',steps:[
 20:{t:'A Sala dos Relógios',sc:'🕰️⏳✨',steps:[
  {k:'story',txt:'O relógio de ouro leva a equipe para uma sala cheia de relógios de coral que giram devagar. Tic-tac, tic-tac… Cada Chave do Tempo no cinto de Alice brilha quando um ponteiro passa perto. "O tempo está nos chamando", sussurra Laura.'},
  {k:'puzzle',q:'O grande relógio marca 3 horas. A Chave do Tempo gira o ponteiro 2 horas para a frente. Que horas ficam?',seq:'🕒 ➕ 2 ⏳ = ❓',o:['4','5','6','7'],a:'5',exp:'3 horas mais 2 horas dá 5 horas!',hint:'Quase! Conte nos dedos: 3… 4… 5. Tente outra vez!'},
- {k:'choice',q:'A porta do tempo está escura. Quem vai à frente da equipe?',o:[['🦖 Pietro com as Chamas Azuis','As Chamas Azuis de Pietro desenham um caminho de luz no chão. Que calorzinho bom!'],['🦄 Laura voando com o arco-íris','Laura abre um arco-íris no ar, e todos escorregam por ele, rindo muito!'],['🦋 Alice com as asas de Poeira de Estrelas','As asas de Alice soltam Poeira de Estrelas e iluminam a sala inteira.']]},
+ {k:'choice',q:'A porta do tempo está escura. Quem vai à frente da equipe?',o:[['🦖 Pietro com as Chamas Azuis','As Chamas Azuis de Pietro desenham um caminho de luz no chão. Que calorzinho bom!','pietro_dragao'],['🦄 Laura voando com o arco-íris','Laura abre um arco-íris no ar, e todos escorregam por ele, rindo muito!'],['🦋 Alice com as asas de Poeira de Estrelas','As asas de Alice soltam Poeira de Estrelas e iluminam a sala inteira.']]},
  {k:'puzzle',q:'Os relógios da parede contam uma sequência. Qual vem depois?',seq:'🕐 🕑 🕒 ❓',o:['🕓','🕛','🕐','🕗'],a:'🕓',exp:'1 hora, 2 horas, 3 horas… a próxima é 4 horas!',hint:'Quase! As horas vão subindo de 1 em 1. Tente outra vez!'},
  {k:'combo',q:'A Sombra do Ponteiro gira tão rápido que ninguém consegue acertar! Escolha 2 poderes da equipe.',need:'sofia',okT:'💎 O escudo de diamante de Sofia reflete a luz e faz o ponteiro parar. Então %w acerta em cheio!',hintT:'Quem tem um escudo que brilha e faz a luz refletir? Tente outra dupla!'},
  {k:'story',txt:'Os ponteiros da Sombra se quebram e viram confete dourado. Uma nova fenda se abre no fundo da sala, mostrando uma luz de outro planeta. Alice aperta as Chaves do Tempo e sorri: "Mais uma aventura!" A história continua no Episódio 21!'}
@@ -68,9 +68,9 @@ Object.assign(ACT,{
  pstart:v=>{PR={ep:+v,i:0,pick:[]};renderPrismaStory()},
  pintro:()=>{hush();go(renderPrismaIntro)},pintro2:()=>{closeM();go(renderPrismaIntro)},
  pmap:()=>{closeM();hush();go(renderMap)},
- plore:()=>modal(`<h2 class="mh">📖 A história até aqui</h2>${PRECAP.map(([t,x])=>`<h4>${t}</h4><p class="small">${x}</p>`).join('')}<p class="small">Zarkon queria apagar a luz do universo, mas o Prisma brilhou mais forte. Agora a equipe segue com 3 Chaves do Tempo!</p><div class="row"><button class="leaf" data-act="close2">Entendi! ✔</button></div>`),
+ plore:()=>modal(`<h2 class="mh">📖 A história até aqui</h2>${PRECAP.map(([t,x])=>`<h4>${t}</h4><p class="small">${x}</p>`).join('')}<img class="pimg big" src="${PACK}zarkon.png" alt="Zarkon"><p class="small">Zarkon queria apagar a luz do universo, mas o Prisma brilhou mais forte. Agora a equipe segue com 3 Chaves do Tempo!</p><div class="row"><button class="leaf" data-act="close2">Entendi! ✔</button></div>`),
  pnx:()=>{const e=PEPS[PR.ep];sfx.pop();if(PR.i>=e.steps.length-1)return prDone();PR.i++;renderPrismaStory()},
- pchoice:v=>{const s=PEPS[PR.ep].steps[PR.i],o=s.o[+v];sfx.ok();$('#pres').innerHTML=`<div class="pok"><p>${o[1]}</p><button class="leaf bigb" data-act="pnx">Continuar ▶</button></div>`;say(o[1])},
+ pchoice:v=>{const s=PEPS[PR.ep].steps[PR.i],o=s.o[+v];sfx.ok();$('#pres').innerHTML=`<div class="pok">${o[2]?`<img class="pimg big" src="${PACK}${o[2]}.png" alt="">`:''}<p>${o[1]}</p><button class="leaf bigb" data-act="pnx">Continuar ▶</button></div>`;say(o[1])},
  ppuz:v=>{const s=PEPS[PR.ep].steps[PR.i];if(v===s.a){sfx.ok();$('#pres').innerHTML=`<div class="pok"><p>✅ Isso! ${s.exp}</p><button class="leaf bigb" data-act="pnx">Continuar ▶</button></div>`;say('Isso! '+s.exp)}
   else{const h=s.hint||'Quase! Olhe de novo e tente outra vez!';sfx.pop();$('#pres').innerHTML=`<div class="phint"><p>${h}</p></div>`;say(h)}},
  ppick:(v,el)=>{if(PR.pick.includes(v)){PR.pick=PR.pick.filter(x=>x!==v);el.classList.remove('on')}else{if(PR.pick.length>=2)return;PR.pick.push(v);el.classList.add('on');sfx.pop()}
