@@ -1,7 +1,8 @@
 'use strict';
 /* v5.0 · Bichinho do Davi: cuidar com carinho. Nada de castigo: ele nunca fica triste de verdade,
    só "pede" coisas com figuras. As ações dão estrelinhas (no máximo 6 por dia). */
-const DPETS=[['🐶','Cachorrinho'],['🐱','Gatinho'],['🐰','Coelhinho'],['🐻','Ursinho'],['🐼','Panda'],['🦕','Dinossauro'],['🐤','Pintinho'],['🦄','Unicórnio']];
+const DPETS=[['coelhinho','Coelhinho'],['gatinho','Gatinho'],['lobinho','Lobinho'],['unicornio','Unicórnio'],['dragaozinho','Dragãozinho'],['fenix','Fênix'],['borboleta','Borboletinha']];
+const dpArt=(k,s)=>DPETS.some(x=>x[0]===k)?`<img class="dpimg" src="${petArt(k,s)}" alt="">`:`<span style="font-size:110px;line-height:1">${k}</span>`;
 const DPSTAGE=[0,12,35],DPACC=['','🎀','👑'];
 const DNEED=[['fed','🍎','Fome','Hum, estou com fominha!'],['clean','🛁','Banho','Quero um banhinho!'],['fun','⚽','Brincar','Vamos brincar?'],['rest','🌙','Sono','Estou com soninho.']];
 const dpStage=d=>d.xp>=DPSTAGE[2]?2:d.xp>=DPSTAGE[1]?1:0;
@@ -10,13 +11,13 @@ function dpStar(){const d=P.dpet;if(d.day!==today()){d.day=today();d.n=0}if(d.n<
 function renderDPet(){
  const d=P.dpet;
  if(!d.kind){
-  app.innerHTML=topD()+`<div class="baby"><h2 class="bh">Escolha seu bichinho!</h2><div class="bopts" style="--k:4">${DPETS.map((x,i)=>`<button class="bopt" data-act="dppick" data-v="${i}" aria-label="${x[1]}">${x[0]}</button>`).join('')}</div></div>`;
+  app.innerHTML=topD()+`<div class="baby"><h2 class="bh">Escolha seu bichinho!</h2><div class="bopts" style="--k:4">${DPETS.map((x,i)=>`<button class="bopt" data-act="dppick" data-v="${i}" aria-label="${x[1]}"><img class="dpimg" src="${petArt(x[0],0)}" alt=""></button>`).join('')}</div></div>`;
   say('Escolha o seu bichinho!');return;
  }
  dpTick();const s=dpStage(d),need=DNEED.slice().sort((a,b)=>d[a[0]]-d[b[0]])[0],ask=d[need[0]]<55;
  app.innerHTML=topD()+`<div class="baby dpet"><div class="dpstage" id="dps">
   ${ask?`<div class="dpbub">${need[1]}</div>`:'<div class="dpbub ok">💛</div>'}
-  <div class="dpan st${s}" id="dpan"><i class="pacc">${DPACC[s]}</i>${d.kind}</div></div>
+  <div class="dpan st${s}" id="dpan">${dpArt(d.kind,s)}</div></div>
   <div class="dpbars">${DNEED.map(([k,ic])=>`<span title="${ic}"><b>${ic}</b><i style="--v:${d[k]}%"></i></span>`).join('')}</div>
   <div class="dpbtns"><button class="btile" style="background:#e8845a" data-act="dpfeed"><span>🍎</span>Comer</button><button class="btile" style="background:#4aa3d8" data-act="dpbath"><span>🛁</span>Banho</button><button class="btile" style="background:#45b06e" data-act="dpplay"><span>⚽</span>Brincar</button><button class="btile" style="background:#6b5fc7" data-act="dpsleep"><span>🌙</span>Dormir</button></div>
   <p class="center small">${s<2?`Cuide dele para ele crescer! ${d.xp}/${DPSTAGE[s+1]}`:'Ele cresceu! 👑'}</p></div>`;

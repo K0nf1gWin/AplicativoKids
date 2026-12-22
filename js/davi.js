@@ -19,7 +19,7 @@ const DACTS=[
 const dact=id=>DACTS.find(a=>a.id===id)||DACTS[0];
 const MOODS=[['😀','feliz'],['😢','triste'],['😠','bravo'],['😴','cansado']];
 
-function topD(){return `<div class="top dtop"><div class="me"><div class="mini">${avatar(P.look,true)}</div><div><b class="dn">Davi</b><br><span class="pill sun">⭐ ${P.stars}</span></div></div>
+function topD(){return `<div class="top dtop"><div class="me"><div class="mini"><img class="artimg" src="${PACK}davi.png" alt=""></div><div><b class="dn">Davi</b><br><span class="pill sun">⭐ ${P.stars}</span></div></div>
  <div class="nav">${canHear()?'<button class="ib big micb" data-act="dmic" aria-label="Falar">🎤</button>':''}<button class="ib big" data-act="dgo" data-v="robo" aria-label="Robô Bip">🤖</button><button class="ib big" data-act="dgo" data-v="calma" aria-label="Cantinho da calma">😌</button><button class="ib big" data-act="baby" aria-label="Início">🏠</button><button class="ib" data-act="logout" aria-label="Trocar jogador">🔁</button></div></div>`}
 function planToday(){if(P.plan.date!==today())P.plan={date:today(),done:[]};return S.parent.set.plan}
 function addStar(n=1){const before=P.starsTotal;P.stars+=n;P.starsTotal+=n;
@@ -28,7 +28,7 @@ function addStar(n=1){const before=P.starsTotal;P.stars+=n;P.starsTotal+=n;
 
 /* ===== como você está? ===== */
 function renderMood(){
- app.innerHTML=topD()+`<div class="baby"><h2 class="bh">Como você está?</h2><div class="bopts" style="--k:4">${MOODS.map((m,i)=>`<button class="bopt" data-act="mood" data-v="${i}" aria-label="${m[1]}">${m[0]}</button>`).join('')}</div><p class="center"><button data-act="baby">Pular ▶</button></p></div>`;
+ app.innerHTML=topD()+`<div class="baby"><h2 class="bh">Como você está?</h2><div class="bopts" style="--k:4">${MOODS.map((m,i)=>`<button class="bopt" data-act="mood" data-v="${i}" aria-label="${m[1]}"><img class="moodimg" src="${moodArt(i)}" alt="${m[1]}"></button>`).join('')}</div><p class="center"><button data-act="baby">Pular ▶</button></p></div>`;
  say('Oi, Davi! Como você está? Feliz, triste, bravo ou cansado?');
 }
 /* ===== início ===== */

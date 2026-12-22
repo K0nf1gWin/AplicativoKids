@@ -66,6 +66,10 @@ Jogo educativo de aventura feito para a **Alice** (7 anos) e o **Davi** (2 anos)
 - **Prisma, Episódio 20:** "A Sala dos Relógios", com enigma de horas, escolha de líder e combinação de poderes. Os prêmios incluem as Asas de Borboleta e a Espada de Luz.
 - **Davi:** bichinho virtual para cuidar, **pintar**, **quebra-cabeça**, **jogo da memória** e mais bichinhos para o boneco.
 
+## Versão 5.1: arte 2D
+- Retratos da Alice (raças Borboleta e Unicórnia), da equipe do Prisma, do Davi (com 4 humores) e de todos os pets agora usam as imagens desenhadas da pasta `assets/pack/`. Os pets e o bichinho do Davi mostram uma imagem diferente em cada estágio.
+- Na tela Heroína, há um botão para ver os equipamentos no 3D.
+
 ## Créditos
 - Gráficos 3D (heroínas, esqueletos e mundo de hexágonos): pacotes **KayKit** de Kay Lousberg (kaylousberg.com), licença **CC0** (domínio público). Motor 3D: **three.js** (licença MIT).
 - Personagens em pixel art: **Universal LPC Spritesheet Character Generator** e artistas da Liberated Pixel Cup, sob as licenças CC-BY-SA 3.0, GPL 3.0 e OGA-BY 3.0. A lista completa de autores está em [`assets/rpg/CREDITS.txt`](assets/rpg/CREDITS.txt).

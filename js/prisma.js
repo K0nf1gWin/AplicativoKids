@@ -2,11 +2,12 @@
 /* v5.0 · Guerreiros do Prisma: A Lenda da Borboleta Mágica (a história da Alice dentro do jogo) */
 const PTEAM=[
  {id:'alice',nm:'Alice',ic:'🦋',role:'Líder · Espada Borboleta de Luz',pw:'Espada Borboleta de Luz',c:'#a855f7'},
- {id:'sofia',nm:'Sofia',ic:'👼',role:'Anjo de coroa amarela · Lanças de Diamante',pw:'Lanças de Diamante',c:'#facc15'},
- {id:'pietro',nm:'Pietro',ic:'🦖',role:'Rabo de dinossauro · Chamas Azuis',pw:'Chamas Azuis',c:'#3b82f6'},
- {id:'laura',nm:'Laura',ic:'🦄',role:'Unicórnio Radiante · Raios de Arco-íris',pw:'Raio de Arco-íris',c:'#ec4899'},
- {id:'neto',nm:'Neto',ic:'🦈',role:'Tubarão Voador · Correntes de água',pw:'Correntes de água',c:'#06b6d4'}
+ {id:'sofia',art:'sofia',nm:'Sofia',ic:'👼',role:'Anjo de coroa amarela · Lanças de Diamante',pw:'Lanças de Diamante',c:'#facc15'},
+ {id:'pietro',art:'pietro',nm:'Pietro',ic:'🦖',role:'Rabo de dinossauro · Chamas Azuis',pw:'Chamas Azuis',c:'#3b82f6'},
+ {id:'laura',art:'laura',nm:'Laura',ic:'🦄',role:'Unicórnio Radiante · Raios de Arco-íris',pw:'Raio de Arco-íris',c:'#ec4899'},
+ {id:'neto',art:'neto',nm:'Neto',ic:'🦈',role:'Tubarão Voador · Correntes de água',pw:'Correntes de água',c:'#06b6d4'}
 ];
+const pimg=m=>m.id==='alice'?`<img class="pimg" src="${artHero(P.hero)}" alt="">`:m.art?`<img class="pimg" src="${PACK}${m.art}.png" alt="">`:m.ic;
 const pmem=id=>PTEAM.find(m=>m.id===id);
 const PRECAP=[
  ['🟣 Saga 1 · Planeta Roxo','Alice, Sofia, Pietro, Laura e Neto salvaram Sofia da Fortaleza de Sombras, protegeram o Castelo de Cristal e derrotaram Zarkon com o Corte Prismático das Estrelas. Depois curaram o Cristal Ancião com a Flor de Luz Estelar e foram coroados Protetores Oficiais do Prisma!'],
@@ -36,7 +37,7 @@ SPEC.push(['prisma','Protetora do Prisma','Completou um episódio de Guerreiros 
 const nextEp=()=>Object.keys(PEPS).map(Number).find(e=>!P.prisma.done.includes(e))||Math.max(...Object.keys(PEPS).map(Number));
 
 function keysH(){return `<div class="pkeys" title="Chaves do Tempo">${[1,2,3].map(i=>`<span class="${i<=P.prisma.keys?'on':''}">🗝️</span>`).join('')}<small>${P.prisma.keys} Chaves do Tempo no cinto</small></div>`}
-function teamH(){return `<div class="pteam">${PTEAM.map(m=>`<div class="pmem" style="--c:${m.c}"><span class="pav">${m.id==='alice'&&P.hero.made?heroPic(P.hero,P.hero.eq,'pface'):m.ic}</span><b>${m.nm}</b><small>${m.role}</small></div>`).join('')}</div>`}
+function teamH(){return `<div class="pteam">${PTEAM.map(m=>`<div class="pmem" style="--c:${m.c}"><span class="pav">${pimg(m)}</span><b>${m.nm}</b><small>${m.role}</small></div>`).join('')}</div>`}
 function renderPrismaIntro(){
  const ep=nextEp(),first=!P.prisma.done.includes(ep);
  app.innerHTML=`<div class="prisma"><div class="pbg" aria-hidden="true"><i>✨</i><i>🦋</i><i>⭐</i><i>🦋</i><i>✨</i></div>
@@ -51,7 +52,7 @@ function renderPrismaStory(){
  if(s.k==='story'){body=`<p class="ptxt">${s.txt}</p><div class="row c"><button class="leaf bigb" data-act="pnx">${PR.i===e.steps.length-1?'🏆 Concluir episódio':'Continuar ▶'}</button></div>`;say(s.txt)}
  else if(s.k==='choice'){body=`<p class="ptxt">${s.q}</p><div class="col">${s.o.map((o,i)=>`<button class="pch" data-act="pchoice" data-v="${i}">${o[0]}</button>`).join('')}</div><div id="pres"></div>`;say(s.q)}
  else if(s.k==='puzzle'){body=`<p class="ptxt">${s.q}</p><p class="pseq">${s.seq}</p><div class="row c">${s.o.map(o=>`<button class="pans" data-act="ppuz" data-v="${o}">${o}</button>`).join('')}</div><div id="pres"></div>`;say(s.q)}
- else{PR.pick=[];body=`<p class="ptxt">${s.q}</p><div class="pteam sel">${PTEAM.map(m=>`<button class="pmem pick" data-act="ppick" data-v="${m.id}" style="--c:${m.c}"><span class="pav">${m.ic}</span><b>${m.nm}</b><small>${m.pw}</small></button>`).join('')}</div><div id="pres"><p class="small center">Toque em 2 personagens.</p></div>`;say(s.q)}
+ else{PR.pick=[];body=`<p class="ptxt">${s.q}</p><div class="pteam sel">${PTEAM.map(m=>`<button class="pmem pick" data-act="ppick" data-v="${m.id}" style="--c:${m.c}"><span class="pav">${pimg(m)}</span><b>${m.nm}</b><small>${m.pw}</small></button>`).join('')}</div><div id="pres"><p class="small center">Toque em 2 personagens.</p></div>`;say(s.q)}
  app.innerHTML=`<div class="prisma pst">${head}<div class="card pcard2">${body}</div>${keysH()}</div>`;
 }
 function prDone(){

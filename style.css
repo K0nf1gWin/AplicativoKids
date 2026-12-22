@@ -644,3 +644,20 @@ img.loginspr.h3{width:170px;height:170px}
 .memg{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:10px;max-width:420px;margin:10px auto}
 .memc{font-size:clamp(40px,12vw,64px);aspect-ratio:1;background:#7a6bd6;color:#fff;border-radius:20px;padding:0}
 .memc.on{background:#fff}.memc.ok{background:#d7ffd9}
+
+/* ===== arte 2D (pack) ===== */
+.artimg{object-fit:contain}
+img.loginspr.artimg{width:190px;height:190px;margin:0 auto}
+.top .mini .artimg{width:100%;height:100%}
+img.mini.artimg{width:44px;height:44px;border-radius:50%;background:#eef3ff;object-fit:cover;object-position:50% 20%}
+.heroartw{position:relative;text-align:center}
+.heroart{height:300px;width:auto;max-width:100%;filter:drop-shadow(0 6px 6px #0003);animation:bob 3s ease-in-out infinite}
+.art3b{display:block;margin:6px auto 0;font-size:13px;min-height:34px;padding:4px 10px}
+.pmem .pav{height:96px}.pimg{height:92px;width:auto;max-width:100%;object-fit:contain}
+.pet.art img{height:1.15em;width:auto;display:block}.pet.art.st1,.pet.art.st2{transform:none;filter:none}
+.pet.sm img{height:30px}.pet.md img{height:70px}.pet.lg img{height:88px}.pet.xl img{height:150px}
+.moodimg{height:min(34vw,150px);width:auto}
+.dpimg{height:100%;max-height:230px;width:auto;display:block}
+.dpan{font-size:0;line-height:0;height:230px;margin-bottom:20px}
+.dpan.st0{height:190px}.dpan.st2{height:250px}
+.bopt .dpimg{height:90px}
