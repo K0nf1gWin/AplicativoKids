@@ -23,7 +23,7 @@ function login(id){
  if(id==='alice'){
   ensureMissions();
   if(nd){P.coins+=20;setTimeout(()=>toast(`Bônus do dia: +20 🪙 · 🔥 ${P.streak.days} dia(s) seguido(s)`),500)}
-  checkAch();save();logEv('alice','Entrou no jogo');musicFor();go(renderMap);if(!onRest)say('Olá, Alice! Vamos aventurar!');
+  checkAch();save();logEv('alice','Entrou no jogo');musicFor();go(P.hero.made&&typeof renderPrismaIntro==='function'?renderPrismaIntro:renderMap);if(!onRest&&!P.hero.made)say('Olá, Alice! Vamos aventurar!');
  }else{
   save();logEv('davi','Entrou no jogo');musicFor();
   if(!P.moods[today()])go(renderMood);else{go(renderBaby);if(!onRest)say('Oi, Davi!')}

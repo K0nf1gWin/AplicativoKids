@@ -58,6 +58,13 @@ Jogo educativo de aventura feito para a **Alice** (7 anos) e o **Davi** (2 anos)
 - **Materiais**, **mercado** com preços que mudam por vila e por dia, **casa de câmbio** (diamante ↔ moedas, com gráfico) e **forja**.
 - Os pais podem desligar os gráficos 3D em celulares fracos (Pais → Som/Config.).
 
+## Novidades da versão 5.0
+- **🦋 Guerreiros do Prisma:** a história da Alice virou parte do jogo. Ao entrar, aparecem Alice, Sofia, Pietro, Laura e Neto, as 3 Chaves do Tempo e o Episódio 19 (a fenda dourada), com escolha de caminho, enigma e combinação de poderes. Os aliados também ajudam nas batalhas.
+- **Novas raças:** Borboleta (asas listradas e antenas) e Unicórnia (chifre mágico e rabo arco-íris).
+- **🐾 Pets** que nascem de ovos e evoluem em 3 estágios; **auras**, **rastros** e **Transformação** na batalha.
+- **🏡 Casa** para decorar e **🎡 roda da sorte** diária.
+- **Davi:** bichinho virtual para cuidar, **pintar** e **quebra-cabeça**, e mais bichinhos para o boneco.
+
 ## Créditos
 - Gráficos 3D (heroínas, esqueletos e mundo de hexágonos): pacotes **KayKit** de Kay Lousberg (kaylousberg.com), licença **CC0** (domínio público). Motor 3D: **three.js** (licença MIT).
 - Personagens em pixel art: **Universal LPC Spritesheet Character Generator** e artistas da Liberated Pixel Cup, sob as licenças CC-BY-SA 3.0, GPL 3.0 e OGA-BY 3.0. A lista completa de autores está em [`assets/rpg/CREDITS.txt`](assets/rpg/CREDITS.txt).

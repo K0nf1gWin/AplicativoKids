@@ -111,6 +111,26 @@ const W3D=(()=>{
   if(r==='felina'||r==='lupina')for(const x of [-1,1]){const e=prim(new T.ConeGeometry(.16,.36,4),r==='lupina'?sk:hc);e.position.set(x*.32,1.12,-.02);e.rotation.z=-x*.25;add(head,e)}
   if(r==='felina'||r==='lupina'||r==='draconiana'){const n=6,g=new T.Group();for(let i=0;i<n;i++){const b=prim(new T.SphereGeometry((r==='lupina'?.13:.08)*(1-i*.08),8,6),r==='draconiana'?sk:r==='felina'?hc:sk);b.position.set(0,-.05+Math.sin(i*.6)*.12*(r==='felina'?1:.3)+i*(r==='felina'?.06:-.02),-.25-i*.13);g.add(b)}g.name='tail';add(hips,g)}
   if(r==='draconiana'||r==='orc'){for(const x of [-1,1]){const e=prim(new T.ConeGeometry(.06,r==='orc'?.12:.3,6),r==='orc'?'#fff8e0':'#f2e6c8');if(r==='orc'){e.position.set(x*.15,.18,.33);e.rotation.x=0}else{e.position.set(x*.25,1.05,-.1);e.rotation.x=-.4;e.rotation.z=-x*.3}add(head,e)}}
+  if(r==='borboleta'){
+   const tex=(a,b)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,6,64,64,64);g.addColorStop(0,a);g.addColorStop(1,b);
+    x.fillStyle=g;x.beginPath();x.arc(64,64,60,0,7);x.fill();x.strokeStyle='#1b1020';x.lineWidth=9;x.stroke();
+    x.lineWidth=4;for(let i=0;i<7;i++){const an=i/7*6.283;x.beginPath();x.moveTo(64,64);x.lineTo(64+Math.cos(an)*56,64+Math.sin(an)*56);x.stroke()}
+    x.fillStyle='#fff';for(let i=0;i<9;i++){const an=i/9*6.283+.3;x.beginPath();x.arc(64+Math.cos(an)*47,64+Math.sin(an)*47,4,0,7);x.fill()}
+    return new T.CanvasTexture(c)};
+   const top=tex('#ffd23a','#ff7a00'),low=tex('#'+hc.getHexString(),'#ff7ac0'),g=new T.Group();g.name='wings';
+   for(const x of [-1,1])for(const up of [1,0]){const w=new T.Mesh(new T.CircleGeometry(.5,20),new T.MeshLambertMaterial({map:up?top:low,emissiveMap:up?top:low,emissive:0xffffff,emissiveIntensity:.6,transparent:true,side:T.DoubleSide}));
+    w.scale.set(up?.85:.6,up?1.2:.8,1);w.position.set(x*(up?.5:.42),up?.5:-.12,-.36);w.rotation.y=x*.5;w.rotation.z=-x*(up?.35:-.3);w.userData.side=x;g.add(w)}
+   add(chest,g);
+   for(const x of [-1,1]){const a=new T.Group();a.position.set(x*.15,.98,.06);a.rotation.z=-x*.5;
+    const st=prim(new T.CylinderGeometry(.025,.025,.3,6),'#3b2a50');st.position.y=.15;a.add(st);const tp=prim(new T.SphereGeometry(.075,8,6),'#ff7ac0',0x661144);tp.position.y=.32;a.add(tp);add(head,a)}
+  }
+  if(r==='unicornio'){
+   const horn=prim(new T.ConeGeometry(.075,.46,10),'#fff3b0',0x553300);horn.position.set(0,1.2,.22);horn.rotation.x=.45;add(head,horn);
+   for(let i=0;i<3;i++){const ring=prim(new T.TorusGeometry(.06-i*.012,.012,5,10),'#ffb3e6');ring.position.set(0,1.1+i*.1,.2+i*.045);ring.rotation.x=Math.PI/2+.45;add(head,ring)}
+   for(const x of [-1,1]){const e=prim(new T.ConeGeometry(.1,.26,5),hc);e.position.set(x*.34,1.08,-.04);e.rotation.z=-x*.35;add(head,e)}
+   const g=new T.Group(),RB=['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7','#9775fa'];
+   RB.forEach((c,i)=>{const b=prim(new T.SphereGeometry(.1-i*.008,8,6),c);b.position.set(0,-.02+i*.05,-.25-i*.12);g.add(b)});g.name='tail';add(hips,g);
+  }
   if(r==='fada'||s.wings||r==='draconiana'){const kind=s.wings||(r==='fada'?'pixie':'dragon');const col={pixie:'#8fe8ff',wings_monarch:'#ff9a3a',wings_feather:'#ffffff',wings_lunar:'#c8b4ff',wings_lizard:'#5aa05a',dragon:new T.Color(s.skin).multiplyScalar(.8)}[kind]||'#8fe8ff';
    const g=new T.Group();g.name='wings';for(const x of [-1,1]){const w=new T.Mesh(new T.CircleGeometry(.5,14),new T.MeshLambertMaterial({color:col,transparent:true,opacity:kind==='pixie'||kind==='wings_lunar'?.65:.95,side:T.DoubleSide,emissive:kind==='pixie'?0x225566:0}));w.scale.set(.75,1.15,1);w.position.set(x*.45,.25,-.35);w.rotation.y=x*.5;w.userData.side=x;g.add(w)}add(chest,g)}
   if(s.head&&(s.head[0]==='tiara'||s.head[0]==='crown')){const big=s.head[0]==='crown';const g=new T.Group();const gold=new T.MeshLambertMaterial({color:big?'#f2c440':'#e8eef7',emissive:big?0x332200:0x222233});

@@ -24,10 +24,11 @@ const DEF={
   bank:{cof:0,inv:{maca:{v:0,cost:0,hist:[]},navio:{v:0,cost:0,hist:[]}},loan:{owed:0,left:0},lent:[],ask:null,goal:'',tx:[],rounds:0,repaid:0,lentOk:0,invProfit:0,seen:{}},
   hero:{made:false,race:'humana',cls:'maga',skin:'light',hair:'hair_long',hairC:'gold',eq:{head:'',chest:'',back:'',legs:'',feet:'',weapon:'',off:''}},
   gear:[],tiers:{},adv:{q:[],mats:{},taken:{},done:0,trades:0,profit:0,forge:0,fxb:[]},world:{x:0,y:0,px:null,py:null,won:{'0,0':3},seen:{},visited:{'0,0':1},cities:['0,0'],maxD:0},cine:{d:'',m:0},
+  pets:{eggs:[],list:[],act:'',love:''},fx:{aura:'',trail:'',own:[],used:0},casa:{own:[],put:{},last:'',wheel:''},prisma:{done:[],keys:3,frag:0},
   news:[],updatedAt:0}),
  davi:()=>({id:'davi',name:'Davi',stars:0,starsTotal:0,act:{},stickers:[],streak:{last:'',days:0},played:0,days:{},
   look:{skin:0,hair:'short',hairC:1,outfit:'tee_orange',hat:'',acc:'',hand:'',pet:'',bg:'bg_sky'},
-  plan:{date:'',done:[]},moods:{},cine:{d:'',m:0},words:{},heard:[],talk:{n:0},use:{},cards:[],mira:{lvl:1,best:1,rounds:0,hits:0,miss:0,nogo:0,rt:[],hist:[]},updatedAt:0}),
+  plan:{date:'',done:[]},moods:{},cine:{d:'',m:0},words:{},heard:[],talk:{n:0},use:{},cards:[],dpet:{kind:'',nm:'',xp:0,fed:70,clean:70,fun:70,rest:70,last:0,day:'',n:0},paint:0,puz:0,mira:{lvl:1,best:1,rounds:0,hits:0,miss:0,nogo:0,rt:[],hist:[]},updatedAt:0}),
  parent:()=>({id:'parent',pin:'',limits:{alice:60,davi:20},extra:{},req:[],log:[],
   rewards:[
    {id:'r1',who:'alice',nm:'Escolher o filme da noite',ic:'🎬',cost:5},

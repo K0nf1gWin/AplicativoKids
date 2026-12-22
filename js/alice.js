@@ -17,6 +17,8 @@ const RACES={
  orc:{nm:'Orc',ic:'💪',head:'h_orc',ex:[],skins:['green','bright_green','dark_green','pale_green'],bonus:'+1 coração ❤️ em cada batalha'},
  draconiana:{nm:'Draconiana',ic:'🐉',head:'h_lizard',ex:['tail_lizard','wings_lizard'],skins:['green','blue','lavender','bright_green','dark_green','amber','black'],bonus:'Golpe crítico tira 3 de vida 🔥'},
  lupina:{nm:'Lupina',ic:'🐺',head:'h_wolf',ex:[['tail_wolf']],skins:['fur_brown','fur_black','fur_copper','fur_gold','fur_grey','fur_tan','fur_white'],bonus:'Combo 🔥 já começa com 2 acertos'},
+ borboleta:{nm:'Borboleta',ic:'🦋',head:'h_small',ex:[['wings_monarch']],skins:['light','amber','bronze','brown','lavender','blue','pale_green'],bonus:'Antenas e asas de borboleta: a cada 3 acertos ganha 1 de mana ✨'},
+ unicornio:{nm:'Unicórnia',ic:'🦄',head:'h_human',ex:['ears_elf'],skins:[...HUM,'lavender','pale_green'],bonus:'Chifre mágico: começa a batalha com escudo 🛡️ e 1 de mana ✨'},
  felina:{nm:'Felina',ic:'🐱',head:'h_human',ex:['ears_cat',['tail_cat']],skins:HUM,bonus:'7 vidas: o 1º erro da batalha não tira coração'}
 };
 const CLS={

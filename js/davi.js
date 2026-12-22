@@ -47,7 +47,7 @@ function sayAgenda(){const plan=planToday(),i=plan.findIndex((a,k)=>!P.plan.done
 function dgo(a,agIdx){
  const d=dact(a);
  if(a==='robo'){bipEmo='happy';bipTxt='Oi, Davi!';bipOpts=null;BIP.game=null;BIP.conv=false;BIP.unkOpts=null;setTimeout(()=>{if(cur===renderRobo)bip('oi')},400)}
- if(d.free){const FREE={falar:()=>{lastHeard=null;renderFala()},robo:renderRobo,cinema:renderCine,mira:renderMira,bolhas:renderBubbles,sons:renderSounds,calma:renderCalm,boneco:renderBoneco,album:renderAlbum,premios:()=>renderPrizes('davi')};go(FREE[a]);return}
+ if(d.free){const FREE={falar:()=>{lastHeard=null;renderFala()},robo:renderRobo,cinema:renderCine,mira:renderMira,bolhas:renderBubbles,sons:renderSounds,calma:renderCalm,boneco:renderBoneco,album:renderAlbum,premios:()=>renderPrizes('davi'),bichinho:()=>renderDPet(),pintar:()=>renderPaint(),quebra:()=>renderPuzzle()};go(FREE[a]);return}
  const plan=planToday();if(agIdx==null){const k=plan.findIndex((x,i)=>x===a&&!P.plan.done.includes(i));if(k>=0)agIdx=k}
  BB={act:a,i:0,n:+S.parent.set.rounds||5,tries:0,ag:agIdx,ok:0};
  go(renderIntro);
