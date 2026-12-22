@@ -53,3 +53,26 @@ Object.assign(ACT,{
   else{const b=app.querySelectorAll('.pzslot')[i];if(b){b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig')}sfx.pop()}},
  pznext:()=>{closeM();PZ=null;renderPuzzle()}
 });
+
+/* ===== jogo da memória (pares) ===== */
+const MEMO=['🐶','🐱','🐮','🐸','🦁','🐘','🐵','🐰','🦋','🐢'];
+let MM=null;
+function memNew(){const n=[2,3,4,4,5][Math.min(4,P.mem||0)],em=shuffle(MEMO).slice(0,n);MM={cards:shuffle([...em,...em].map((e,i)=>({e,id:i}))),open:[],done:new Set(),lock:false}}
+function renderMemo(){
+ if(!MM||MM.cards.length===MM.done.size)memNew();
+ const z=MM,c=z.cards.length>8?4:z.cards.length>6?4:3;
+ app.innerHTML=topD()+`<div class="baby"><h2 class="bh">Ache os pares!</h2><div class="memg" style="--c:${c}">${z.cards.map((k,i)=>{const on=z.done.has(i)||z.open.includes(i);return `<button class="memc ${on?'on':''} ${z.done.has(i)?'ok':''}" data-act="memflip" data-v="${i}" aria-label="carta">${on?k.e:'❓'}</button>`}).join('')}</div></div>`;
+ if(!z.open.length&&!z.done.size)say('Ache os pares! Vire duas cartas iguais.');
+}
+Object.assign(ACT,{
+ memflip:v=>{const i=+v,z=MM;if(z.lock||z.done.has(i)||z.open.includes(i))return;z.open.push(i);sfx.pop();
+  if(z.open.length<2){renderMemo();return}
+  const [a,b]=z.open;renderMemo();
+  if(z.cards[a].e===z.cards[b].e){z.done.add(a);z.done.add(b);z.open=[];sfx.ok();say(z.cards[a].e==='🐶'?'Cachorro! Muito bem!':'Um par! Muito bem!');
+   if(z.done.size===z.cards.length){P.mem=(P.mem||0)+1;const s=STK[P.stickers.length%STK.length];P.stickers.push(s);addStar(2);logEv('davi','Jogo da memória');save();sfx.win();confetti(60);
+    setTimeout(()=>modal(`<h2 class="mh">Você achou todos! 🧠</h2><p class="stk">${s}</p><p class="big2">Figurinha nova! +2 ⭐</p><div class="row"><button class="leaf bigb" data-act="memnext">Outro ▶</button><button class="homeb" data-act="bhome" aria-label="Início">🏠</button></div>`),600)}
+   else setTimeout(renderMemo,400)}
+  else{z.lock=true;setTimeout(()=>{if(MM!==z)return;z.open=[];z.lock=false;if(cur===renderMemo)renderMemo()},1400)}},
+ memnext:()=>{closeM();MM=null;renderMemo()}
+});
+DACTS.push({id:'memoria',nm:'Memória',ic:'🃏',bg:'#7a6bd6',free:1});

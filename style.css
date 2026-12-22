@@ -641,3 +641,6 @@ img.loginspr.h3{width:170px;height:170px}
 .pok{background:#e5ffe8;border-radius:18px;padding:10px 14px;margin-top:12px}.phint{background:#fff3cf;border-radius:18px;padding:8px 14px;margin-top:12px;font-weight:800}
 .prbanner{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(90deg,#8b5cf6,#ec4899,#f59e0b);color:#fff;border-radius:20px;padding:8px 14px;margin-bottom:12px;position:relative}
 .prbanner span{font-size:34px}.prbanner small{display:block;font-weight:700}.prbanner .dotb{right:12px;top:12px}
+.memg{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:10px;max-width:420px;margin:10px auto}
+.memc{font-size:clamp(40px,12vw,64px);aspect-ratio:1;background:#7a6bd6;color:#fff;border-radius:20px;padding:0}
+.memc.on{background:#fff}.memc.ok{background:#d7ffd9}

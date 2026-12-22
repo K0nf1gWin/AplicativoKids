@@ -18,10 +18,18 @@ const PEPS={19:{t:'A Fenda Dourada',sc:'🌊✨🪸',steps:[
   ['🦈 Correnteza Prateada (Neto guia)','Neto vira o Tubarão Gigante Voador e a equipe voa pela correnteza. Rápido e divertido!'],
   ['💎 Trilha dos Corais (Sofia ilumina)','A coroa amarela de Sofia acende cada coral, um por um. O caminho é devagar, mas bem seguro.'],
   ['🫧 Túnel de Bolhas (asas de Alice)','As asas de Alice ficam prateadas e cheias de bolhas, e abrem caminho pela água.']]},
- {k:'puzzle',q:'No fim do caminho há uma porta de coral com um padrão. Qual símbolo falta?',seq:'🐚 ⭐ 🐚 ⭐ 🐚 ❓',o:['⭐','🐚','🔱','🐙'],a:'⭐',exp:'O padrão se repete: concha, estrela, concha, estrela... Agora é a vez da estrela!'},
+ {k:'puzzle',q:'No fim do caminho há uma porta de coral com um padrão. Qual símbolo falta?',seq:'🐚 ⭐ 🐚 ⭐ 🐚 ❓',o:['⭐','🐚','🔱','🐙'],a:'⭐',exp:'O padrão se repete: concha, estrela, concha, estrela... Agora é a vez da estrela!',hint:'Quase! Olhe de novo: o padrão se repete. Tente outra vez!'},
  {k:'combo',q:'Uma Sombra de Coral bloqueia a saída e se esconde no escuro! Escolha 2 poderes da equipe para juntar.'},
  {k:'story',txt:'A Sombra de Coral se desfaz em bolhas douradas. Atrás dela flutua um grande relógio de ouro, que sussurra: "Quem abre o tempo deve cuidar dele." As três chaves vibram no cinto de Alice… A aventura continua no Episódio 20!'}
-],rw:{coins:60,gems:3,chests:1}}};
+],rw:{coins:60,gems:3,chests:1,gear:'wings_monarch'}},
+20:{t:'A Sala dos Relógios',sc:'🕰️⏳✨',steps:[
+ {k:'story',txt:'O relógio de ouro leva a equipe para uma sala cheia de relógios de coral que giram devagar. Tic-tac, tic-tac… Cada Chave do Tempo no cinto de Alice brilha quando um ponteiro passa perto. "O tempo está nos chamando", sussurra Laura.'},
+ {k:'puzzle',q:'O grande relógio marca 3 horas. A Chave do Tempo gira o ponteiro 2 horas para a frente. Que horas ficam?',seq:'🕒 ➕ 2 ⏳ = ❓',o:['4','5','6','7'],a:'5',exp:'3 horas mais 2 horas dá 5 horas!',hint:'Quase! Conte nos dedos: 3… 4… 5. Tente outra vez!'},
+ {k:'choice',q:'A porta do tempo está escura. Quem vai à frente da equipe?',o:[['🦖 Pietro com as Chamas Azuis','As Chamas Azuis de Pietro desenham um caminho de luz no chão. Que calorzinho bom!'],['🦄 Laura voando com o arco-íris','Laura abre um arco-íris no ar, e todos escorregam por ele, rindo muito!'],['🦋 Alice com as asas de Poeira de Estrelas','As asas de Alice soltam Poeira de Estrelas e iluminam a sala inteira.']]},
+ {k:'puzzle',q:'Os relógios da parede contam uma sequência. Qual vem depois?',seq:'🕐 🕑 🕒 ❓',o:['🕓','🕛','🕐','🕗'],a:'🕓',exp:'1 hora, 2 horas, 3 horas… a próxima é 4 horas!',hint:'Quase! As horas vão subindo de 1 em 1. Tente outra vez!'},
+ {k:'combo',q:'A Sombra do Ponteiro gira tão rápido que ninguém consegue acertar! Escolha 2 poderes da equipe.',need:'sofia',okT:'💎 O escudo de diamante de Sofia reflete a luz e faz o ponteiro parar. Então %w acerta em cheio!',hintT:'Quem tem um escudo que brilha e faz a luz refletir? Tente outra dupla!'},
+ {k:'story',txt:'Os ponteiros da Sombra se quebram e viram confete dourado. Uma nova fenda se abre no fundo da sala, mostrando uma luz de outro planeta. Alice aperta as Chaves do Tempo e sorri: "Mais uma aventura!" A história continua no Episódio 21!'}
+],rw:{coins:80,gems:4,chests:1,gear:'glowsword'}}};
 let PR=null;
 MET.push(['prisma','Episódios do Prisma','🦋',p=>p.prisma.done.length,[1,2,3,5,8,12]]);
 SPEC.push(['prisma','Protetora do Prisma','Completou um episódio de Guerreiros do Prisma','🌈',p=>p.prisma.done.length>0]);
@@ -49,11 +57,12 @@ function renderPrismaStory(){
 function prDone(){
  const e=PEPS[PR.ep],first=!P.prisma.done.includes(PR.ep);let h='';
  if(first){P.prisma.done.push(PR.ep);P.prisma.frag++;const r=e.rw;P.coins+=r.coins;P.gems+=r.gems;P.chests+=r.chests;
-  h=`<p class="big2">+${r.coins} 🪙 · +${r.gems} 💎 · +${r.chests} 🎁 · ⏳ Fragmento do Tempo</p>`;logEv('alice',`Completou o Ep. ${PR.ep} do Prisma`);checkAch();save()}
+  let gi='';if(r.gear&&!P.gear.includes(r.gear)){P.gear.push(r.gear);const g=gearOf(r.gear);gi=`<p class="lvlup">🎁 Novo item: ${g?g.nm:r.gear}!</p>`}
+  h=`<p class="big2">+${r.coins} 🪙 · +${r.gems} 💎 · +${r.chests} 🎁 · ⏳ Fragmento do Tempo</p>${gi}`;logEv('alice',`Completou o Ep. ${PR.ep} do Prisma`);checkAch();save()}
  sfx.win();confetti(120);say('Episódio completo! Parabéns, Guerreira do Prisma!');
- modal(`<h2 class="mh">🦋 Episódio ${PR.ep} completo!</h2><p>${e.t}</p>${h||'<p class="small">Você já ganhou os prêmios deste episódio.</p>'}<p class="small">Próximo: Episódio ${PR.ep+1}, em breve!</p><div class="row"><button class="leaf bigb" data-act="pmap">🗺️ Ir para o mapa</button><button data-act="pintro2">🦋 Menu do Prisma</button></div>`);
+ modal(`<h2 class="mh">🦋 Episódio ${PR.ep} completo!</h2><p>${e.t}</p>${h||'<p class="small">Você já ganhou os prêmios deste episódio.</p>'}<p class="small">${PEPS[PR.ep+1]?`Próximo: Episódio ${PR.ep+1}!`:`Próximo: Episódio ${PR.ep+1}, em breve!`}</p><div class="row"><button class="leaf bigb" data-act="pmap">🗺️ Ir para o mapa</button><button data-act="pintro2">🦋 Menu do Prisma</button></div>`);
 }
-const PCOMBO={sofia:'as Lanças de Diamante de Sofia',pietro:'as Chamas Azuis de Pietro',neto:'as Correntes de água de Neto',alice:'a Espada Borboleta de Luz de Alice'};
+const PCOMBO={laura:'o Raio de Arco-íris de Laura',sofia:'as Lanças de Diamante de Sofia',pietro:'as Chamas Azuis de Pietro',neto:'as Correntes de água de Neto',alice:'a Espada Borboleta de Luz de Alice'};
 Object.assign(ACT,{
  pstart:v=>{PR={ep:+v,i:0,pick:[]};renderPrismaStory()},
  pintro:()=>{hush();go(renderPrismaIntro)},pintro2:()=>{closeM();go(renderPrismaIntro)},
@@ -62,12 +71,13 @@ Object.assign(ACT,{
  pnx:()=>{const e=PEPS[PR.ep];sfx.pop();if(PR.i>=e.steps.length-1)return prDone();PR.i++;renderPrismaStory()},
  pchoice:v=>{const s=PEPS[PR.ep].steps[PR.i],o=s.o[+v];sfx.ok();$('#pres').innerHTML=`<div class="pok"><p>${o[1]}</p><button class="leaf bigb" data-act="pnx">Continuar ▶</button></div>`;say(o[1])},
  ppuz:v=>{const s=PEPS[PR.ep].steps[PR.i];if(v===s.a){sfx.ok();$('#pres').innerHTML=`<div class="pok"><p>✅ Isso! ${s.exp}</p><button class="leaf bigb" data-act="pnx">Continuar ▶</button></div>`;say('Isso! '+s.exp)}
-  else{sfx.pop();$('#pres').innerHTML=`<div class="phint"><p>Quase! Olhe de novo: o padrão se repete. Tente outra vez!</p></div>`;say('Quase! Olhe de novo o padrão.')}},
+  else{const h=s.hint||'Quase! Olhe de novo e tente outra vez!';sfx.pop();$('#pres').innerHTML=`<div class="phint"><p>${h}</p></div>`;say(h)}},
  ppick:(v,el)=>{if(PR.pick.includes(v)){PR.pick=PR.pick.filter(x=>x!==v);el.classList.remove('on')}else{if(PR.pick.length>=2)return;PR.pick.push(v);el.classList.add('on');sfx.pop()}
   if(PR.pick.length<2)return;const [a,b]=PR.pick;let t;
-  if(PR.pick.includes('laura')){const o=PR.pick.find(x=>x!=='laura'),w=PCOMBO[o]||'a magia da equipe';t=`✨ O Raio de Arco-íris de Laura revela o ponto fraco da Sombra, e ${w} acerta em cheio! ${pmem(a).nm} e ${pmem(b).nm} formam uma dupla incrível!`;
+  const st=PEPS[PR.ep].steps[PR.i],nd=st.need||'laura';
+  if(PR.pick.includes(nd)){const o=PR.pick.find(x=>x!==nd),w=PCOMBO[o]||'a magia da equipe';t=(st.okT||`✨ O Raio de Arco-íris de Laura revela o ponto fraco da Sombra, e %w acerta em cheio!`).replace('%w',w)+` ${pmem(a).nm} e ${pmem(b).nm} formam uma dupla incrível!`;
    sfx.win();$('#pres').innerHTML=`<div class="pok"><p>${t}</p><button class="leaf bigb" data-act="pnx">Continuar ▶</button></div>`;say(t)}
-  else{t=`${pmem(a).nm} e ${pmem(b).nm} atacam, mas a Sombra se esconde no escuro! Falta algo que mostre o ponto fraco… Quem pode revelar o que está escondido? Tente outra dupla!`;
+  else{t=`${pmem(a).nm} e ${pmem(b).nm} tentam, mas ainda não deu certo… ${st.hintT||'Quem pode revelar o que está escondido? Tente outra dupla!'}`;
    sfx.pop();$('#pres').innerHTML=`<div class="phint"><p>${t}</p></div>`;say(t);PR.pick=[];setTimeout(()=>app.querySelectorAll('.pick.on').forEach(b=>b.classList.remove('on')),900)}}
 });
 /* ===== aliados na batalha e cartão no mapa ===== */

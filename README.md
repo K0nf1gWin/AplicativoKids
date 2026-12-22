@@ -63,7 +63,8 @@ Jogo educativo de aventura feito para a **Alice** (7 anos) e o **Davi** (2 anos)
 - **Novas raças:** Borboleta (asas listradas e antenas) e Unicórnia (chifre mágico e rabo arco-íris).
 - **🐾 Pets** que nascem de ovos e evoluem em 3 estágios; **auras**, **rastros** e **Transformação** na batalha.
 - **🏡 Casa** para decorar e **🎡 roda da sorte** diária.
-- **Davi:** bichinho virtual para cuidar, **pintar** e **quebra-cabeça**, e mais bichinhos para o boneco.
+- **Prisma, Episódio 20:** "A Sala dos Relógios", com enigma de horas, escolha de líder e combinação de poderes. Os prêmios incluem as Asas de Borboleta e a Espada de Luz.
+- **Davi:** bichinho virtual para cuidar, **pintar**, **quebra-cabeça**, **jogo da memória** e mais bichinhos para o boneco.
 
 ## Créditos
 - Gráficos 3D (heroínas, esqueletos e mundo de hexágonos): pacotes **KayKit** de Kay Lousberg (kaylousberg.com), licença **CC0** (domínio público). Motor 3D: **three.js** (licença MIT).
